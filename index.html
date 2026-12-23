@@ -301,97 +301,152 @@
   .timer-txt{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-bottom:10px}
   .sum-sym svg{width:150px; height:auto; display:block; margin:4px 0 2px}
 
-  /* integrated O.W. separator panel */
-  .ows-controls{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)); gap:14px; margin-top:18px}
-  .ows-controls .panel{padding:16px}
-  .ows-controls .switch{padding:10px 12px}
-  .ows-seg-label{font-size:13px; font-weight:700; color:var(--muted); margin:14px 0 7px}
-  .ows-seg-label:first-of-type{margin-top:0}
-  .ows-seg-label b{color:var(--text); font-family:var(--mono)}
-  .seg button{font-family:var(--sans); font-size:13.5px}
-  .ows-tank{display:flex; align-items:flex-end; gap:12px; margin-top:12px}
-  .ows-tank-box{position:relative; width:74px; height:92px; flex:none; border:2px solid var(--line); border-top:none; border-radius:0 0 10px 10px; overflow:hidden; background:#0a1730}
-  .ows-tank-fill{position:absolute; left:0; right:0; bottom:0; background:linear-gradient(180deg,#b45309,#78350f); transition:height .4s}
-  .ows-tank-mark{position:absolute; left:0; right:0; border-top:1px dashed rgba(233,239,248,.55); font-size:9.5px; font-family:var(--mono); color:#e9eff8; padding-left:3px}
-  .ows-tank-txt{font-size:13px; color:var(--muted)}
-  .ows-tank-txt b{color:var(--text)}
-  .ows-status{display:flex; flex-wrap:wrap; gap:9px; margin-top:16px}
-  .ows-chip{display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:999px; padding:7px 13px; font-size:13.5px; font-weight:700; color:var(--muted); background:var(--panel3)}
-  .ows-chip .dot{width:10px;height:10px;border-radius:50%;background:#33465f;flex:none}
+  /* integrated O.W. separator panel — one-sheet drawing */
+  #lab-ows{padding:16px 18px 12px}
+  #lab-ows .lab-head{align-items:center; margin-bottom:10px}
+  #lab-ows .lab-head .ic{width:38px;height:38px;border-radius:11px}
+  #lab-ows .lab-head h2{font-size:clamp(19px,3vw,24px); margin:0}
+  #lab-ows .lab-head p{font-size:13px; margin-top:2px}
+  #lab-ows .kicker{font-size:11px}
+  .ows-zoom-wrap{margin-left:auto; text-align:right; flex:none}
+  .ows-zoom-btn{background:rgba(76,201,240,.12); border:1px solid rgba(76,201,240,.5); color:var(--text);
+    border-radius:999px; padding:8px 16px; font-weight:800; font-size:13.5px; min-height:40px}
+  .ows-zoom-hint{display:block; font-size:11px; color:var(--faint); margin-top:3px}
+
+  /* compact control bar */
+  .ows-bar{display:flex; flex-wrap:wrap; align-items:center; gap:7px;
+    background:var(--panel3); border:1px solid var(--line-soft); border-radius:14px; padding:9px 11px}
+  .ows-bar .switch{width:auto; padding:6px 11px; border-radius:999px; gap:7px; min-height:40px}
+  .ows-bar .switch + .switch{margin-top:0}
+  .ows-bar .switch .desc,.ows-bar .switch .track{display:none}
+  .ows-bar .switch .dev{font-size:13.5px}
+  .ows-bar .switch .state{width:auto; font-size:11px}
+  .ows-bar .switch[aria-pressed="true"]{border-color:rgba(52,211,153,.65); background:rgba(52,211,153,.12)}
+  .ows-bar .switch.danger[aria-pressed="true"]{border-color:rgba(251,113,133,.7); background:rgba(251,113,133,.14)}
+  .ows-bar .switch.danger[aria-pressed="true"] .state{color:var(--red)}
+  .ows-ctl{display:inline-flex; align-items:center; gap:7px}
+  .ows-ctl-label{font-family:var(--mono); font-size:11.5px; font-weight:800; color:var(--muted); white-space:nowrap}
+  .ows-ctl-label b{color:var(--amber)}
+  .ows-bar .seg{padding:2px; border-radius:999px}
+  .ows-bar .seg button{flex:none; min-height:34px; padding:5px 11px; border-radius:999px; font-size:12.5px; font-family:var(--sans)}
+  .ows-bar input[type="range"]{width:128px; min-height:40px; accent-color:var(--amber-deep); margin:0}
+  .ows-level-txt{font-size:11.5px; color:var(--muted); white-space:nowrap}
+  .ows-level-txt b{color:var(--text)}
+  .ows-bar .act-btn{width:auto; border-radius:999px; padding:8px 15px; min-height:40px; font-size:13px}
+  .ows-bar-sep{width:1px; align-self:stretch; background:var(--line-soft); margin:2px 2px}
+
+  /* status strip */
+  .ows-strip{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin-top:9px}
+  .ows-status{display:contents}
+  .ows-chip{display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:999px;
+    padding:4px 10px; font-size:12px; font-weight:700; color:var(--muted); background:var(--panel3); white-space:nowrap}
+  .ows-chip .dot{width:8px;height:8px;border-radius:50%;background:#33465f;flex:none}
   .ows-chip.on{color:var(--text); border-color:rgba(255,201,77,.55)}
-  .ows-chip.on .dot{background:var(--amber); box-shadow:0 0 9px rgba(255,201,77,.8)}
+  .ows-chip.on .dot{background:var(--amber); box-shadow:0 0 8px rgba(255,201,77,.8)}
   .ows-chip.alarm-on{color:#fecdd3; border-color:rgba(251,113,133,.6)}
-  .ows-chip.alarm-on .dot{background:var(--red); box-shadow:0 0 9px rgba(251,113,133,.8)}
-  .ows-timers{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px}
-  .ows-timer{background:var(--panel3); border:1px solid var(--line-soft); border-radius:14px; padding:12px 16px; font-size:13.5px; color:var(--muted)}
-  .ows-timer b{color:var(--text); font-family:var(--mono)}
-  .ows-timer .timer-track{margin:9px 0 5px}
-  .ows-tools{display:flex; flex-wrap:wrap; gap:9px; margin:20px 0 4px}
-  .ows-tools button{background:var(--panel2); border:1px solid var(--line); color:var(--text); border-radius:11px; padding:9px 16px; font-weight:700; font-size:14px}
-  .ows-rail-note{font-size:13.5px; color:var(--muted); margin:10px 2px 0}
-  .ows-rail-note b{color:var(--amber); font-family:var(--mono)}
-  details.ows-sec{margin-top:14px; border:1px solid var(--line-soft); border-radius:16px; background:var(--panel3); overflow:hidden}
-  details.ows-sec>summary{cursor:pointer; padding:15px 18px; font-weight:800; font-size:16.5px; min-height:44px; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
-  details.ows-sec>summary .dwg{font-family:var(--mono); font-size:12px; color:var(--cyan); border:1px solid rgba(76,201,240,.4); border-radius:999px; padding:3px 10px; letter-spacing:.06em}
-  details.ows-sec>summary .hint{font-size:13px; color:var(--faint); font-weight:600}
-  .ows-body{position:relative; padding:6px 14px 14px 34px; margin-right:20px}
-  .ows-body::before,.ows-body::after{content:""; position:absolute; top:0; bottom:8px; width:3px; border-radius:2px; background:var(--amber-deep)}
-  .ows-body::before{left:16px}
-  .ows-body::after{right:2px; background:#33465f}
-  .ows-body.energized::after{background:var(--amber-deep)}
-  .ows-rail-tag{position:absolute; top:-4px; font-family:var(--mono); font-size:12px; font-weight:800; color:var(--amber); transform:translateX(-50%)}
-  .ows-rail-tag.r{right:2px; transform:translateX(50%); color:var(--muted)}
-  .ows-rung{padding:12px 2px 10px; border-bottom:1px dashed var(--line-soft)}
+  .ows-chip.alarm-on .dot{background:var(--red); box-shadow:0 0 8px rgba(251,113,133,.8)}
+  .ows-mini-timer{display:inline-flex; align-items:center; gap:7px; font-size:11.5px; color:var(--muted); white-space:nowrap}
+  .ows-mini-timer b{color:var(--text); font-family:var(--mono); font-size:11.5px}
+  .ows-mini-timer .timer-track{display:block; flex:none; width:64px; margin:0}
+  .ows-explain-line{flex-basis:100%; font-size:13px; color:var(--muted)}
+  .ows-explain-line b{color:var(--amber)}
+
+  /* the sheet: fixed-size drawing, scaled to fit the screen */
+  .ows-sheet-viewport{margin-top:10px; overflow:hidden; border-radius:16px; cursor:zoom-in; touch-action:pan-x pan-y}
+  .ows-sheet-viewport.zoomed{overflow:auto; cursor:grab}
+  .ows-sheet-spacer{position:relative; margin:0 auto}
+  .ows-sheet-viewport.zoomed .ows-sheet-spacer{margin:0}
+  .ows-sheet{position:absolute; top:0; left:0; width:1020px; height:600px; transform-origin:top left;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding:10px;
+    background:#0a1730; border:1px solid var(--line-soft); border-radius:16px; line-height:1.15}
+  .ows-col{position:relative; display:flex; flex-direction:column; min-width:0;
+    border:1px solid var(--line-soft); border-radius:12px; background:var(--panel3); padding:28px 15px 6px}
+  .ows-col::before,.ows-col::after{content:""; position:absolute; top:30px; bottom:8px; width:3px; border-radius:2px; background:#33465f}
+  .ows-col::before{left:6px}
+  .ows-col::after{right:6px}
+  .ows-sheet.energized .ows-col::before{background:var(--amber-deep)}
+  .ows-sheet.energized .ows-col::after{background:var(--amber-deep); opacity:.55}
+  .ows-col-head{position:absolute; top:5px; left:10px; right:10px; display:flex; align-items:center; gap:8px;
+    font-size:11.5px; font-weight:800; color:var(--text); white-space:nowrap}
+  .ows-col-head .dwg{font-family:var(--mono); font-size:10.5px; color:var(--cyan);
+    border:1px solid rgba(76,201,240,.4); border-radius:999px; padding:1px 8px}
+  .ows-col-head .rail-tag{font-family:var(--mono); font-size:11px; font-weight:800; color:var(--amber)}
+  .ows-col-head .rail-tag.r{margin-left:auto; color:var(--muted)}
+  .ows-sheet .ows-body{position:static; padding:0; margin:0; flex:1; display:flex; flex-direction:column; justify-content:space-evenly}
+  .ows-sheet .ows-body::before,.ows-sheet .ows-body::after{display:none}
+  .ows-sheet .ows-rail-tag{display:none}
+  .ows-sheet .ows-desc{display:none}
+  .ows-rung{padding:2px 1px 3px; border-bottom:1px dashed var(--line-soft); border-radius:6px}
   .ows-rung:last-child{border-bottom:none}
-  .ows-meta{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:baseline; font-size:13px; color:var(--muted)}
-  .ows-meta .dwg{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--cyan)}
-  .ows-meta .wire-no{font-family:var(--mono); font-size:11px; color:var(--faint)}
-  .ows-meta .rname{font-weight:800; color:var(--text); font-size:14.5px}
-  .ows-meta .flow-tag{margin-left:auto; font-family:var(--mono); font-size:11.5px; font-weight:800; color:var(--faint)}
+  .ows-rung.on{background:rgba(255,201,77,.045)}
+  .ows-meta{display:flex; flex-wrap:nowrap; gap:6px; align-items:baseline; font-size:10.5px; line-height:1.2; color:var(--muted)}
+  .ows-meta .dwg{font-family:var(--mono); font-size:9.5px; font-weight:700; color:var(--cyan); flex:none}
+  .ows-meta .wire-no{font-family:var(--mono); font-size:9.5px; color:var(--faint); flex:none}
+  .ows-meta .rname{font-weight:800; color:var(--text); font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .ows-meta .flow-tag{margin-left:auto; font-family:var(--mono); font-size:9.5px; font-weight:800; color:var(--faint); flex:none}
   .ows-rung.on .flow-tag{color:var(--amber)}
-  .ows-circuit{display:flex; align-items:center; gap:2px; margin-top:4px; flex-wrap:wrap}
-  .ows-line{flex:1 1 14px; min-width:10px; height:3px; border-radius:2px; background:#33465f}
-  .ows-line.on{background:repeating-linear-gradient(90deg,var(--amber-deep) 0 8px,#7c4a03 8px 14px); background-size:14px 3px; animation:owsflow .55s linear infinite}
-  @keyframes owsflow{to{background-position-x:14px}}
-  .ows-contact{text-align:center; flex:none; width:66px}
-  .ows-contact svg{width:60px; height:auto; display:block; margin:0 auto}
-  .ows-contact .cl{font-family:var(--mono); font-weight:800; font-size:13.5px; line-height:1.25}
-  .ows-contact .cs{font-size:11px; color:var(--muted); line-height:1.3}
-  .ows-contact .cs .st-closed{color:var(--green); font-weight:800}
-  .ows-contact .cs .st-open{color:var(--red); font-weight:800}
-  .ows-par{display:flex; flex-direction:column; gap:2px; border-left:3px solid #33465f; border-right:3px solid #33465f; border-radius:6px; padding:2px 4px; flex:none}
-  .ows-par.on{border-color:var(--amber-deep)}
-  .ows-branch{display:flex; align-items:center; gap:2px}
-  .ows-branch .ows-line{flex:0 0 12px; min-width:12px}
-  .ows-coil{flex:none; text-align:center; width:76px}
-  .ows-coil .ring{width:52px; height:52px; margin:0 auto; border-radius:50%; border:3px solid #8fa6c4; background:#132741; display:grid; place-items:center; font-family:var(--mono); font-weight:800; font-size:15px; transition:all .15s}
-  .ows-coil.on .ring{border-color:var(--amber); background:rgba(255,201,77,.22); box-shadow:0 0 14px rgba(255,201,77,.55)}
-  .ows-coil .cs{font-size:11px; color:var(--muted); margin-top:3px; line-height:1.3}
-  .ows-coil.lamp-g.on .ring{border-color:var(--green); background:rgba(52,211,153,.3); box-shadow:0 0 14px rgba(52,211,153,.7)}
+  .ows-circuit{display:flex; align-items:center; gap:1px; margin-top:1px}
+  .ows-line{flex:1 1 8px; min-width:4px; height:2.5px; border-radius:2px; background:#33465f}
+  .ows-line.on{background:repeating-linear-gradient(90deg,var(--amber-deep) 0 7px,#7c4a03 7px 12px); background-size:12px 3px; animation:owsflow .55s linear infinite}
+  @keyframes owsflow{to{background-position-x:12px}}
+  .ows-contact{text-align:center; flex:none; width:38px}
+  .ows-contact svg{width:30px; height:auto; display:block; margin:0 auto}
+  .ows-contact .cl{display:block; font-family:var(--mono); font-weight:800; font-size:10px; letter-spacing:-.02em; line-height:1.15; white-space:nowrap}
+  .ows-contact.closed .cl{color:var(--green)}
+  .ows-contact .cs-sub{display:none}
+  .ows-contact .cs{display:block; font-size:8.5px; color:var(--muted); line-height:1.1}
+  .ows-contact .st-closed{color:var(--green); font-weight:800}
+  .ows-contact .st-open{color:var(--red); font-weight:800}
+  .ows-par{display:flex; flex-direction:row; align-items:center; gap:1px; flex:none;
+    border:1px dashed var(--line); border-radius:8px; padding:2px 3px}
+  .ows-par.on{border-color:rgba(245,158,11,.65)}
+  .ows-branch{display:flex; align-items:center; gap:1px}
+  .ows-branch .ows-line{flex:0 0 5px; min-width:5px}
+  .ows-branch + .ows-branch{border-left:1px dotted var(--line-soft); padding-left:2px}
+  .ows-coil{flex:none; text-align:center; width:44px}
+  .ows-coil .ring{width:34px; height:34px; margin:0 auto; border-radius:50%; border:2.5px solid #8fa6c4;
+    background:#132741; display:grid; place-items:center; font-family:var(--mono); font-weight:800; font-size:11px; transition:all .15s}
+  .ows-coil.on .ring{border-color:var(--amber); background:rgba(255,201,77,.22); box-shadow:0 0 12px rgba(255,201,77,.55)}
+  .ows-coil .cs{display:none}
+  .ows-coil.lamp-g.on .ring{border-color:var(--green); background:rgba(52,211,153,.3); box-shadow:0 0 12px rgba(52,211,153,.7)}
   .ows-coil.lamp-y.on .ring{border-color:var(--amber); background:rgba(255,201,77,.4)}
-  .ows-coil.lamp-r.on .ring{border-color:var(--red); background:rgba(251,113,133,.35); box-shadow:0 0 14px rgba(251,113,133,.7)}
-  .ows-coil.lamp-w.on .ring{border-color:#e9eff8; background:rgba(233,239,248,.4); box-shadow:0 0 14px rgba(233,239,248,.6)}
-  .ows-coil.valve .ring{border-radius:12px; width:60px; height:44px}
-  .ows-coil.valve.on .ring{border-color:var(--cyan); background:rgba(76,201,240,.22); box-shadow:0 0 14px rgba(76,201,240,.55)}
-  .ows-desc{font-size:13px; color:var(--muted); margin-top:5px}
-  .ows-desc b{color:var(--text)}
-  .ows-main{display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:14px 4px 6px; font-size:13.5px}
-  .ows-main .box{border:1px solid var(--line); background:var(--panel2); border-radius:12px; padding:10px 13px; text-align:center; font-weight:700}
-  .ows-main .box small{display:block; color:var(--muted); font-weight:600; font-size:12px}
-  .ows-main .box.on{border-color:rgba(255,201,77,.6); box-shadow:0 0 12px rgba(255,201,77,.25)}
-  .ows-main .arr{color:var(--faint); font-weight:800}
+  .ows-coil.lamp-r.on .ring{border-color:var(--red); background:rgba(251,113,133,.35); box-shadow:0 0 12px rgba(251,113,133,.7)}
+  .ows-coil.lamp-w.on .ring{border-color:#e9eff8; background:rgba(233,239,248,.4); box-shadow:0 0 12px rgba(233,239,248,.6)}
+  .ows-coil.valve .ring{border-radius:9px; width:42px; height:32px}
+  .ows-coil.valve.on .ring{border-color:var(--cyan); background:rgba(76,201,240,.22); box-shadow:0 0 12px rgba(76,201,240,.55)}
+  .ows-lamp-grid,.ows-ext-grid{display:grid; grid-template-columns:1fr 1fr; gap:0 12px}
+  .ows-lamp-grid .dwg,.ows-ext-grid .dwg,.ows-lamp-grid .wire-no,.ows-ext-grid .wire-no,.ows-lamp-grid .flow-tag,.ows-ext-grid .flow-tag{display:none}
+  .ows-main{display:flex; align-items:center; gap:4px; padding:2px 0 5px; font-size:10px}
+  .ows-main .box{flex:1; min-width:0; border:1px solid var(--line); background:var(--panel2); border-radius:9px;
+    padding:5px 2px; text-align:center; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .ows-main .box small{display:block; color:var(--muted); font-weight:600; font-size:8.5px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .ows-main .box.on{border-color:rgba(255,201,77,.6); box-shadow:0 0 10px rgba(255,201,77,.25)}
+  .ows-main .arr{color:var(--faint); font-weight:800; flex:none}
   .ows-main .arr.on{color:var(--amber)}
-  .ows-cond{display:flex; flex-wrap:wrap; gap:7px; margin-top:10px}
+  .ows-cond{display:flex; flex-wrap:wrap; gap:7px; margin:10px 0 4px}
   .ows-cond span{font-size:12.5px; font-weight:700; border-radius:999px; padding:5px 11px; border:1px solid var(--line); color:var(--muted)}
   .ows-cond span.ok{color:#a7f3d0; border-color:rgba(52,211,153,.5)}
   .ows-cond span.ng{color:#fecdd3; border-color:rgba(251,113,133,.55)}
+  #lab-ows details.more{margin-top:8px}
+  #lab-ows details.more summary{padding:7px 2px; min-height:40px; font-size:14px}
   @media (max-width:640px){
-    .ows-timers{grid-template-columns:1fr}
-    .ows-body{padding-left:26px; margin-right:14px}
-    .ows-body::before{left:10px}
-    .ows-contact{width:58px}
-    .ows-contact svg{width:52px}
-    .ows-coil{width:66px}
+    #lab-ows{padding:14px 12px 10px}
+    #lab-ows .lab-head .ic{display:none}
+    .ows-zoom-hint{display:none}
+    #lab-ows .lab-head p{display:none}
+    #lab-ows .lab-head h2{font-size:19px}
+    .ows-zoom-btn{padding:7px 12px; font-size:12.5px; min-height:38px}
+    .ows-bar{gap:5px; padding:7px}
+    .ows-bar .switch{padding:5px 9px; min-height:37px}
+    .ows-bar .switch .dev{font-size:12.5px}
+    .ows-bar .seg button{padding:4px 8px; font-size:12px; min-height:32px}
+    .ows-bar .act-btn{padding:6px 11px; min-height:37px; font-size:12.5px}
+    .ows-bar input[type="range"]{width:88px; min-height:37px}
+    .ows-chip{padding:3px 8px; font-size:11.5px}
+    .ows-explain-line{font-size:12.5px}
+    .ows-level-txt{display:none}
+    .ows-bar-sep{display:none}
   }
   @media (max-width:860px){
     .modules{grid-template-columns:1fr 1fr}
@@ -749,104 +804,86 @@
   <!-- ============ 05 integrated O.W. separator panel ============ -->
   <section class="lab" id="lab-ows">
     <div class="lab-head">
-      <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 3v18M20 3v18M4 7h5M15 7h5M4 12h5M15 12h5M4 17h5M15 17h5"/><circle cx="12" cy="7" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="17" r="2.4"/></svg></div>
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 3v18M20 3v18M4 7h5M15 7h5M4 12h5M15 12h5M4 17h5M15 17h5"/><circle cx="12" cy="7" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="17" r="2.4"/></svg></div>
       <div>
-        <div class="kicker">05 · 실전 도면 3장 → 한 장 통합</div>
-        <h2>통합 회로도 — <span>O.W. Separator Control Panel</span></h2>
-        <p>선박 유수분리기(빌지 세퍼레이터) 제어반 도면 19-3·19-4·19-5는 원래 한 회로예요. 세 장 모두 왼쪽 모선 <b>R4</b>와 오른쪽 모선 <b>T5</b>를 공유하니까, 모선을 하나로 이어 전 렁(rung)을 세로로 연속 배치하면 한 장이 됩니다. 아래 조작 패널을 움직이면 접점·코일·램프·밸브가 도면 로직 그대로 동작해요. 각 렁에는 원래 도면 번호와 와이어 번호를 표기했으니 원본과 대조해 보세요.</p>
+        <div class="kicker">05 · 실전 도면 3장 → 한 장</div>
+        <h2>통합 회로도 — <span>O.W. Separator</span></h2>
+        <p>19-3·19-4·19-5를 R4–T5 모선 하나로 합친 한 장 도면이에요. 위 조작 바를 움직이면 도면이 그대로 동작해요.</p>
+      </div>
+      <div class="ows-zoom-wrap">
+        <button class="ows-zoom-btn" id="ows-zoom-btn" type="button" aria-pressed="false">확대해서 보기</button>
+        <span class="ows-zoom-hint">도면을 탭해도 확대돼요</span>
       </div>
     </div>
 
-    <div class="ows-controls">
-      <div class="panel">
-        <h4>전원 · 운전 조작</h4>
-        <button class="switch" id="ows-sw-mccb" aria-pressed="true"><span><span class="dev">MCCB</span><span class="desc">주전원 440V 투입</span></span><span class="track"><span class="knob"></span></span><span class="state">ON</span></button>
-        <button class="switch" id="ows-sw-ss1" aria-pressed="true"><span><span class="dev">SS1</span><span class="desc">SEPARATOR ON / OFF 선택</span></span><span class="track"><span class="knob"></span></span><span class="state">ON</span></button>
-        <button class="switch" id="ows-sw-pb1" aria-pressed="false"><span><span class="dev">PB1</span><span class="desc">정지 버튼 눌림 (b접점 열림)</span></span><span class="track"><span class="knob"></span></span><span class="state">OFF</span></button>
-        <button class="switch" id="ows-sw-ss2" aria-pressed="true"><span><span class="dev">SS2</span><span class="desc">빌지알람(오일농도계) 전원</span></span><span class="track"><span class="knob"></span></span><span class="state">ON</span></button>
-        <button class="switch" id="ows-sw-pbt" aria-pressed="false"><span><span class="dev">PBT</span><span class="desc">램프 테스트 (전 램프 점등)</span></span><span class="track"><span class="knob"></span></span><span class="state">OFF</span></button>
-      </div>
-      <div class="panel">
-        <h4>빌지 홀딩탱크 레벨 · 수동 기동</h4>
-        <div class="ows-seg-label"><b>LS-H / LS-L</b> · 탱크 레벨 <span id="ows-level-val" style="font-family:var(--mono);color:var(--amber);font-weight:800">88%</span></div>
-        <input type="range" id="ows-level" min="0" max="100" step="1" value="88" aria-label="빌지 홀딩탱크 레벨 슬라이더" style="width:100%;min-height:44px;accent-color:var(--amber-deep)" />
-        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--faint);font-family:var(--mono);margin-top:-6px"><span>저 LL 20%</span><span>고 LH 80%</span></div>
-        <div class="ows-tank">
-          <div class="ows-tank-box" aria-hidden="true">
-            <div class="ows-tank-fill" id="ows-tank-fill" style="height:88%"></div>
-            <div class="ows-tank-mark" style="bottom:80%">LS-H</div>
-            <div class="ows-tank-mark" style="bottom:20%">LS-L</div>
-          </div>
-          <div class="ows-tank-txt" id="ows-tank-txt"></div>
-        </div>
-        <div class="ows-seg-label" style="margin-top:16px"><b>PB2</b> · 수동 스타트 (Manual Start)</div>
-        <button class="act-btn hold" id="ows-pb2" aria-pressed="false">PB2 꾹 누르기 (떼면 복귀)</button>
-      </div>
-      <div class="panel">
-        <h4>센서 · 이상 신호</h4>
-        <div class="ows-seg-label"><b>O.L.D</b> · 오일레벨 검출기</div>
-        <div class="seg" id="ows-seg-old">
+    <div class="ows-bar" aria-label="조작 패널">
+      <button class="switch" id="ows-sw-mccb" aria-pressed="true" title="주전원 440V 투입"><span><span class="dev">MCCB</span><span class="desc">주전원 440V 투입</span></span><span class="track"><span class="knob"></span></span><span class="state">ON</span></button>
+      <button class="switch" id="ows-sw-ss1" aria-pressed="true" title="SEPARATOR ON / OFF 선택"><span><span class="dev">SS1</span><span class="desc">SEPARATOR ON / OFF 선택</span></span><span class="track"><span class="knob"></span></span><span class="state">ON</span></button>
+      <button class="switch danger" id="ows-sw-pb1" aria-pressed="false" title="정지 버튼 눌림 (b접점 열림)" aria-label="PB1 정지 버튼"><span><span class="dev">PB1 정지</span><span class="desc">정지 버튼 눌림 (b접점 열림)</span></span><span class="track"><span class="knob"></span></span><span class="state">OFF</span></button>
+      <button class="switch" id="ows-sw-pbt" aria-pressed="false" title="램프 테스트 (전 램프 점등)" aria-label="PBT 램프 테스트"><span><span class="dev">PBT</span><span class="desc">램프 테스트 (전 램프 점등)</span></span><span class="track"><span class="knob"></span></span><span class="state">OFF</span></button>
+      <span class="ows-bar-sep" aria-hidden="true"></span>
+      <span class="ows-ctl">
+        <span class="ows-ctl-label">레벨 <b id="ows-level-val">88%</b></span>
+        <input type="range" id="ows-level" min="0" max="100" step="1" value="88" aria-label="빌지 홀딩탱크 레벨 슬라이더 (저 LL 20%, 고 LH 80%)" />
+        <span class="ows-level-txt" id="ows-tank-txt"></span>
+      </span>
+      <button class="act-btn hold" id="ows-pb2" aria-pressed="false" title="수동 스타트 (Manual Start) — 떼면 복귀">PB2 꾹 누르기</button>
+      <span class="ows-bar-sep" aria-hidden="true"></span>
+      <span class="ows-ctl">
+        <span class="ows-ctl-label">O.L.D</span>
+        <span class="seg" id="ows-seg-old">
           <button data-v="nooil" aria-pressed="true">미검출</button>
           <button data-v="oil" aria-pressed="false">오일 검출</button>
           <button data-v="abnormal" aria-pressed="false">이상</button>
-        </div>
-        <div class="ows-seg-label"><b>오일농도계</b> · 배출수 농도</div>
-        <div class="seg" id="ows-seg-ppm">
+        </span>
+      </span>
+      <span class="ows-ctl">
+        <span class="ows-ctl-label">농도</span>
+        <span class="seg" id="ows-seg-ppm">
           <button data-v="below" aria-pressed="true">15ppm 이하</button>
           <button data-v="above" aria-pressed="false">15ppm 이상</button>
+        </span>
+      </span>
+      <button class="switch" id="ows-sw-ss2" aria-pressed="true" title="빌지알람(오일농도계) 전원" aria-label="SS2 빌지알람 오일농도계 전원"><span><span class="dev">SS2</span><span class="desc">빌지알람(오일농도계) 전원</span></span><span class="track"><span class="knob"></span></span><span class="state">ON</span></button>
+      <button class="switch" id="ows-sw-flow" aria-pressed="true" title="샘플링 유량 있음" aria-label="FLOW 샘플링 유량"><span><span class="dev">FLOW</span><span class="desc">샘플링 유량 있음</span></span><span class="track"><span class="knob"></span></span><span class="state">ON</span></button>
+      <button class="switch danger" id="ows-sw-eocr" aria-pressed="false" title="펌프 과부하 트립" aria-label="EOCR 펌프 과부하 트립"><span><span class="dev">EOCR</span><span class="desc">펌프 과부하 트립</span></span><span class="track"><span class="knob"></span></span><span class="state">OFF</span></button>
+      <button class="switch danger" id="ows-sw-axh" aria-pressed="false" title="히터 과부하 알람" aria-label="AXH 히터 과부하 알람"><span><span class="dev">AXH</span><span class="desc">히터 과부하 알람</span></span><span class="track"><span class="knob"></span></span><span class="state">OFF</span></button>
+    </div>
+
+    <div class="ows-strip">
+      <span class="ows-status" id="ows-status" aria-live="polite"></span>
+      <span class="ows-mini-timer" title="T1 장시간 역세 타이머 · 실제 10초 → 시뮬레이션 3초"><b>T1</b><span class="timer-track"><span class="timer-fill" id="ows-t1-fill" style="display:block"></span></span><span id="ows-t1-txt">대기</span></span>
+      <span class="ows-mini-timer" title="T2 장시간 운전 타이머 · 실제 1시간 → 시뮬레이션 6초"><b>T2</b><span class="timer-track"><span class="timer-fill" id="ows-t2-fill" style="display:block"></span></span><span id="ows-t2-txt">대기</span></span>
+      <span class="ows-explain-line" id="ows-explain" aria-live="polite"></span>
+    </div>
+
+    <div class="ows-sheet-viewport" id="ows-viewport" tabindex="0" role="button"
+         aria-label="통합 회로도 한 장 도면. 탭하거나 엔터를 누르면 확대되고, 다시 누르면 전체 보기로 돌아갑니다.">
+      <div class="ows-sheet-spacer" id="ows-spacer">
+        <div class="ows-sheet" id="ows-sheet">
+          <div class="ows-col">
+            <div class="ows-col-head"><span class="rail-tag">R4</span><span class="dwg">19-3</span> 주회로 · 펌프 기동<span class="rail-tag r">T5</span></div>
+            <div class="ows-body" id="ows-body-power" style="flex:none"></div>
+            <div class="ows-body" id="ows-body-193"></div>
+          </div>
+          <div class="ows-col">
+            <div class="ows-col-head"><span class="rail-tag">R4</span><span class="dwg">19-4</span> 램프 · O.L.D · SV1/SV2<span class="rail-tag r">T5</span></div>
+            <div class="ows-body" id="ows-body-194"></div>
+          </div>
+          <div class="ows-col">
+            <div class="ows-col-head"><span class="rail-tag">R4</span><span class="dwg">19-5</span> 농도계 · SV3 · 외부출력<span class="rail-tag r">T5</span></div>
+            <div class="ows-body" id="ows-body-195"></div>
+          </div>
         </div>
-        <div style="height:14px"></div>
-        <button class="switch" id="ows-sw-flow" aria-pressed="true"><span><span class="dev">FLOW</span><span class="desc">샘플링 유량 있음</span></span><span class="track"><span class="knob"></span></span><span class="state">ON</span></button>
-        <button class="switch" id="ows-sw-eocr" aria-pressed="false"><span><span class="dev">EOCR</span><span class="desc">펌프 과부하 트립</span></span><span class="track"><span class="knob"></span></span><span class="state">OFF</span></button>
-        <button class="switch" id="ows-sw-axh" aria-pressed="false"><span><span class="dev">AXH</span><span class="desc">히터 과부하 알람</span></span><span class="track"><span class="knob"></span></span><span class="state">OFF</span></button>
       </div>
     </div>
-
-    <div class="ows-status" id="ows-status" aria-live="polite"></div>
-
-    <div class="ows-timers">
-      <div class="ows-timer"><b>T1</b> 장시간 역세 타이머 · 실제 설정 10초 → 시뮬레이션 3초로 단축
-        <div class="timer-track"><div class="timer-fill" id="ows-t1-fill"></div></div>
-        <span id="ows-t1-txt">대기 중</span>
-      </div>
-      <div class="ows-timer"><b>T2</b> 장시간 운전 타이머 · 실제 설정 1시간(12HR 알람) → 시뮬레이션 6초로 단축
-        <div class="timer-track"><div class="timer-fill" id="ows-t2-fill"></div></div>
-        <span id="ows-t2-txt">대기 중</span>
-      </div>
-    </div>
-
-    <div class="explain" aria-live="polite"><span class="tag">운전 판정 — 왜 돌고, 왜 멈추나</span><span id="ows-explain"></span>
-      <div class="ows-cond" id="ows-cond"></div>
-    </div>
-
-    <div class="ows-tools">
-      <button id="ows-open-all" type="button">전체 펼치기</button>
-      <button id="ows-close-all" type="button">전체 접기</button>
-    </div>
-    <p class="ows-rail-note">왼쪽 세로선이 <b>R4</b> 모선, 오른쪽 세로선이 <b>T5</b> 모선이에요. 구역을 접어도 모선은 하나로 이어진 한 장의 회로입니다. 주황색으로 흐르는 렁이 지금 전류가 통하는 곳이에요.</p>
-
-    <details class="ows-sec" open>
-      <summary><span class="dwg">19-3 상단</span> 주회로 · 제어전원 <span class="hint">440V → 모터, 변압기로 R4–T5 생성</span></summary>
-      <div class="ows-body" id="ows-body-power"></div>
-    </details>
-    <details class="ows-sec" open>
-      <summary><span class="dwg">19-3</span> 펌프 기동 · 레벨 자기유지 <span class="hint">MC · T2 · R1 · AX1 · AX2</span></summary>
-      <div class="ows-body" id="ows-body-193"></div>
-    </details>
-    <details class="ows-sec" open>
-      <summary><span class="dwg">19-4</span> 표시램프 · O.L.D · 밸브 SV1/SV2 <span class="hint">램프 8종 · AX3/AX4/AX5 · T1</span></summary>
-      <div class="ows-body" id="ows-body-194"></div>
-    </details>
-    <details class="ows-sec" open>
-      <summary><span class="dwg">19-5</span> 오일농도계 · SV3 · 외부 출력 접점 <span class="hint">AX6/AX7/AX8 · 선외배출/재순환 · 알람 PCB</span></summary>
-      <div class="ows-body" id="ows-body-195"></div>
-    </details>
 
     <details class="more">
-      <summary>자세히 보기 — 통합 순서와 운전 시퀀스 읽는 법</summary>
+      <summary>자세히 보기 — 운전 판정 체크리스트와 통합 순서</summary>
       <div class="body">
+        <div class="ows-cond" id="ows-cond"></div>
         <ul>
-          <li><b>통합 원리</b> — 19-3 하단의 R4·T5 화살표가 19-4 상단으로, 다시 19-5로 이어져요. 즉 세 장은 모선이 끊긴 게 아니라 종이가 나뉜 것뿐이라, R4–T5를 하나로 이으면 와이어 번호 1번부터 41번까지 순서대로 한 장에 놓입니다.</li>
+          <li><b>통합 원리</b> — 19-3 하단의 R4·T5 화살표가 19-4 상단으로, 다시 19-5로 이어져요. 즉 세 장은 모선이 끊긴 게 아니라 종이가 나뉜 것뿐이라, R4–T5를 하나로 이으면 와이어 번호 1번부터 41번까지 순서대로 한 장에 놓입니다. 위 도면의 세 단은 그 한 장을 접어 놓은 거예요 — 각 단 왼쪽이 R4, 오른쪽이 T5 모선입니다.</li>
           <li><b>자동 기동</b> — 빌지 홀딩탱크 레벨이 고(LS-H)가 되면 R1이 여자되고 자기유지로 붙잡혀요. SS1이 SEPARATOR ON이고, O.L.D 이상(AX2)이 없고, 오일 미검출(AX3) 상태면 MC가 여자돼 펌프가 돕니다. 레벨이 저(LS-L)까지 내려가면 R1이 풀려 정지해요. 중간 레벨에서 다시 기동하려면 PB2를 눌러 수동으로 R1을 붙잡아야 해요.</li>
           <li><b>O.L.D 동작</b> — 오일이 검출되면 AX5와 T1이 여자되고 SV2가 역세/배출 쪽으로 전환돼요. 검출이 10초를 넘기면 T1 한시접점이 닫혀 장시간 역세 알람(RL3)이 뜹니다. 미검출이면 AX3이 여자돼 펌프 운전과 SV1(오일배출 밸브) 조건이 성립해요.</li>
           <li><b>선외배출 조건</b> — 오일농도 15ppm 이하(AX7 여자, AX6 소자)이고 샘플링 유량이 있을 때(AX8)만 SV3가 여자돼 선외배출 쪽으로 열려요. 15ppm 이상이면 AX6이 여자돼 RL4가 켜지고 SV3가 닫혀 재순환으로 돌아갑니다. 유량이 끊기면 AX8이 소자돼 RL5 무유량 램프와 공통알람이 떠요.</li>
@@ -1490,9 +1527,9 @@
   function owsContact(c){
     var sym = '<svg viewBox="0 0 64 40" aria-hidden="true">'
       + contactSymbol(32, 20, c.type, c.kind || 'relay', c.closed ? 1 : 0) + '</svg>';
-    return '<span class="ows-contact">' + sym
-      + '<span class="cl">' + c.label + '</span><br/>'
-      + '<span class="cs">' + c.sub + ' · <span class="' + (c.closed ? 'st-closed' : 'st-open') + '">'
+    return '<span class="ows-contact' + (c.closed ? ' closed' : '') + '" title="' + c.label + ' ' + c.sub + '">'
+      + '<span class="cl">' + c.label + '</span>' + sym
+      + '<span class="cs"><span class="cs-sub">' + c.sub + ' · </span><span class="' + (c.closed ? 'st-closed' : 'st-open') + '">'
       + (c.closed ? '닫힘' : '열림') + '</span></span></span>';
   }
   function owsLine(on){ return '<span class="ows-line' + (on ? ' on' : '') + '"></span>'; }
@@ -1524,7 +1561,8 @@
       if(i < r.parts.length - 1) html += owsLine(flow);
     });
     html += owsLine(r.on);
-    return '<div class="ows-rung' + (r.on ? ' on' : '') + '">'
+    var tip = r.desc ? ' title="' + r.desc.replace(/<[^>]+>/g, '') + '"' : '';
+    return '<div class="ows-rung' + (r.on ? ' on' : '') + '"' + tip + '>'
       + '<div class="ows-meta"><span class="dwg">' + r.dwg + '</span>'
       + (r.wire ? '<span class="wire-no">와이어 ' + r.wire + '</span>' : '')
       + '<span class="rname">' + r.name + '</span>'
@@ -1539,6 +1577,7 @@
 
   function renderOws(){
     var L = owsLogic(), p = L.power;
+    $('ows-sheet').classList.toggle('energized', p);
 
     /* --- main circuit / power (19-3 top) --- */
     var mainOn = L.mc;
@@ -1546,13 +1585,13 @@
     $('ows-body-power').innerHTML =
       '<span class="ows-rail-tag">R4</span><span class="ows-rail-tag r">T5</span>'
       + '<div class="ows-main">'
-      + '<span class="box' + (p ? ' on' : '') + '">R · S · T<small>440V 3상 · MCCB ' + (p ? '투입' : '차단') + '</small></span>'
+      + '<span class="box' + (p ? ' on' : '') + '">R · S · T<small>440V ' + (p ? '투입' : '차단') + '</small></span>'
       + '<span class="arr' + (p ? ' on' : '') + '">→</span>'
-      + '<span class="box' + (mainOn ? ' on' : '') + '">MC 주접점<small>전자접촉기 ' + (mainOn ? '닫힘' : '열림') + '</small></span>'
+      + '<span class="box' + (mainOn ? ' on' : '') + '">MC 주접점<small>' + (mainOn ? '닫힘' : '열림') + '</small></span>'
       + '<span class="arr' + (mainOn ? ' on' : '') + '">→</span>'
       + '<span class="box' + (ows.eocrTrip ? '' : (mainOn ? ' on' : '')) + '">EOCR<small>' + (ows.eocrTrip ? '과부하 트립!' : '정상') + '</small></span>'
       + '<span class="arr' + (mainOn ? ' on' : '') + '">→</span>'
-      + '<span class="box' + (mainOn ? ' on' : '') + '">펌프 모터 M<small>0.4kW · 정격 0.9A · ' + (mainOn ? '운전 중' : '정지') + '</small></span>'
+      + '<span class="box' + (mainOn ? ' on' : '') + '">모터 M<small>0.4kW ' + (mainOn ? '운전중' : '정지') + '</small></span>'
       + '</div>'
       + '<div class="ows-desc">주회로에서 <b>R1/S1/T1</b>이 히터 컨트롤 패널로 분기되고, <b>F1·F2(2A)</b>를 거쳐 <b>변압기 TR(440/220V, 200VA)</b>가 제어전원을 만들어요. 2차측 <b>F3·F4(4A)</b>를 지나 왼쪽 모선 <b>R4</b>, 오른쪽 모선 <b>T4/T5</b>가 됩니다. 아래 모든 렁이 이 모선 사이에 걸려 있어요.</div>'
       + owsRung({ dwg:'19-3', wire:'R4–T4', name:'WL · SOURCE LAMP', on:L.wl,
@@ -1594,9 +1633,9 @@
             ]},
             C('LS-L','LL-OFF b접점','B', p && L.lsLclosed, 'normal'),
             { coils:[['R1','레벨 릴레이',L.r1,'']] } ] })
-      + owsRung({ dwg:'19-3', wire:'20', name:'AX2 · OIL LEVEL DETECTOR ABNORMAL', on:L.ax2,
+      + owsRung({ dwg:'19-3', wire:'20', name:'AX2 · O.L.D ABNORMAL', on:L.ax2,
           desc:'O.L.D 이상 접점(AL1–AL2)이 닫히고 AX4(O.L.D 전원)가 살아 있으면 AX2가 여자돼요. AX2의 b접점이 MC 렁을 끊어 펌프를 멈추고 RL2 램프를 켜요.',
-          parts:[ C('O.L.D-AL','이상 접점','A', p && ows.old === 'abnormal', 'normal'),
+          parts:[ C('O.L.D','이상 접점 AL1–AL2','A', p && ows.old === 'abnormal', 'normal'),
                   C('AX4','O.L.D 전원 a접점','A', L.ax4),
                   { coils:[['AX2','O.L.D 이상',L.ax2,'']] } ] });
 
@@ -1607,10 +1646,10 @@
       ['22','YL','OIL DISCHARGE LAMP','AX5 a접점', L.ax5, 'lamp-y'],
       ['23','GL2','O.L.D RUN LAMP','AX4 a접점', L.ax4, 'lamp-g'],
       ['24','RL1','OVERLOAD LAMP','AX1 a접점', L.ax1, 'lamp-r'],
-      ['25','RL2','O.L.D ABNORMAL LAMP','AX2 a접점', L.ax2, 'lamp-r'],
-      ['26','RL3','LONGTIME BACKWASHING LAMP','T1 한시 a접점', L.t1, 'lamp-r'],
+      ['25','RL2','O.L.D ABN. LAMP','AX2 a접점', L.ax2, 'lamp-r'],
+      ['26','RL3','LONG BACKWASH LAMP','T1 한시 a접점', L.t1, 'lamp-r'],
       ['27','RL4','HIGH PPM LAMP','AX6 a접점', L.ax6, 'lamp-r'],
-      ['28','RL5','SAMPLING NON FLOW LAMP','AX8 b접점', p && ows.ss2 && !ows.flow, 'lamp-r']
+      ['28','RL5','NON FLOW LAMP','AX8 b접점', p && ows.ss2 && !ows.flow, 'lamp-r']
     ];
     var lampHtml = lampRungs.map(function(l){
       var contactLabel = l[3].split(' ')[0];
@@ -1623,8 +1662,7 @@
     }).join('');
     $('ows-body-194').innerHTML =
       '<span class="ows-rail-tag">R4</span><span class="ows-rail-tag r">T5</span>'
-      + '<div class="ows-desc" style="padding:8px 2px 2px">램프 8종은 전부 같은 패턴이에요. 각 릴레이의 a접점(RL5만 무유량 검출용 b접점)이 램프를 켜고, <b>PBT 램프테스트</b> 버튼을 누르면 접점 상태와 관계없이 전 램프가 점등해 램프 고장을 확인할 수 있어요.</div>'
-      + lampHtml
+      + '<div class="ows-lamp-grid">' + lampHtml + '</div>'
       + owsRung({ dwg:'19-4', wire:'30', name:'AX5 · T1 · 오일 검출 시 여자', on:L.ax5,
           desc:'O.L.D 전환접점이 오일 검출 쪽으로 넘어가면 AX5와 타이머 T1이 함께 여자돼요. 검출이 <b>10초</b>를 넘기면 T1 한시접점이 닫혀 장시간 역세 알람(RL3)이 떠요. 시뮬레이션에서는 3초로 단축했어요.',
           parts:[ C('O.L.D','검출 접점 (NO)','A', L.ax5, 'normal'),
@@ -1659,7 +1697,7 @@
           parts:[ C('SS2','농도계 전원','A', p && ows.ss2, 'normal'),
                   C('농도계','15ppm 이상 접점','A', L.ax6, 'normal'),
                   { coils:[['AX6','고농도',L.ax6,'']] } ] })
-      + owsRung({ dwg:'19-5', wire:'38–40', name:'SV3 · 3-WAY 밸브 (선외배출/재순환)', on:L.sv3,
+      + owsRung({ dwg:'19-5', wire:'38–40', name:'SV3 · 선외배출/재순환 밸브', on:L.sv3,
           desc:'<b>AX7 a AND AX6 b AND AX8 a</b> — 농도가 15ppm 이하이고 샘플링 유량이 있을 때만 여자돼 선외배출 쪽으로 열려요. 조건이 깨지면 닫혀 재순환으로 돌아갑니다.',
           parts:[ C('AX7','a접점','A', L.ax7), C('AX6','b접점','B', p && !L.ax6), C('AX8','유량 a접점','A', L.ax8),
                   { coils:[['SV3','3-way 밸브',L.sv3,'valve']] } ] })
@@ -1673,7 +1711,7 @@
           desc:'MC 접점과 AX4 접점 병렬 — 펌프가 돌거나 O.L.D 전원이 살아 있으면 상태 신호가 나가요.',
           parts:[ { par:[ C('MC','a접점','A', L.mc), C('AX4','a접점','A', L.ax4) ] },
                   { coils:[['G1·G2','STATUS 접점',L.statusOut,'']] } ] })
-      + owsRung({ dwg:'19-5', wire:'X1–X2', name:'COMMON ABNORMAL ALARM (알람 PCB)', on:L.commonAlarm,
+      + owsRung({ dwg:'19-5', wire:'X1–X2', name:'COMMON ABNORMAL (PCB)', on:L.commonAlarm,
           desc:'알람 PCB 입력 5종 — <b>AX1 과부하 · AX2 O.L.D 이상 · T1 장시간 역세 · AXH 히터 과부하 · AX8 무유량</b> 중 하나라도 발생하면 공통이상 접점이 닫혀요.',
           parts:[ { par:[
                     C('AX1','과부하 a접점','A', L.ax1),
@@ -1683,16 +1721,18 @@
                     C('AX8','무유량 b접점','B', p && ows.ss2 && !ows.flow)
                   ] },
                   { coils:[['X1·X2','공통이상 접점',L.commonAlarm,'']] } ] })
-      + owsRung({ dwg:'19-5', wire:'X3–X4', name:'OIL CONTENT HIGH ALARM 출력', on:L.ax6,
+      + '<div class="ows-ext-grid">'
+      + owsRung({ dwg:'19-5', wire:'X3–X4', name:'HIGH PPM ALARM 출력', on:L.ax6,
           parts:[ C('AX6','a접점','A', L.ax6), { coils:[['X3·X4','고농도 접점',L.ax6,'']] } ] })
       + owsRung({ dwg:'19-5', wire:'X5–X6', name:'LONG RUN ALARM 출력', on:L.t2,
           desc:'T2 한시접점 — 펌프가 설정시간(1시간) 이상 계속 돌면 닫혀요.',
           parts:[ C('T2','한시접점','A', L.t2, 'timer'), { coils:[['X5·X6','장시간 접점',L.t2,'']] } ] })
       + owsRung({ dwg:'19-5', wire:'X7–X8', name:'PUMP RUN SIGNAL 출력', on:L.mc,
           parts:[ C('MC','a접점','A', L.mc), { coils:[['X7·X8','펌프운전 접점',L.mc,'']] } ] })
-      + owsRung({ dwg:'19-5', wire:'L1–L2', name:'BRIDGE CONTROL RUN LAMP 출력', on:L.mc,
+      + owsRung({ dwg:'19-5', wire:'L1–L2', name:'BRIDGE RUN LAMP 출력', on:L.mc,
           desc:'브리지 조작반의 운전램프를 켜는 MC 접점이에요.',
-          parts:[ C('MC','a접점','A', L.mc), { coils:[['L1·L2','브리지 램프 접점',L.mc,'']] } ] });
+          parts:[ C('MC','a접점','A', L.mc), { coils:[['L1·L2','브리지 램프 접점',L.mc,'']] } ] })
+      + '</div>';
 
     /* --- status chips, tank, explain --- */
     function chip(label, on, alarm){
@@ -1706,13 +1746,12 @@
       + '<span class="ows-chip' + (L.commonAlarm ? ' alarm-on' : '') + '"><span class="dot"></span>공통알람 '
       + (L.commonAlarm ? L.alarms.join(' · ') : '없음') + '</span>';
 
-    $('ows-tank-fill').style.height = ows.level + '%';
     $('ows-level-val').textContent = ows.level + '%';
     $('ows-tank-txt').innerHTML = ows.level >= 80
-      ? '<b>레벨 고 (' + ows.level + '%)</b> — LS-H가 닫혀 R1이 기동해요.'
+      ? '<b>레벨 고</b> LS-H 닫힘'
       : ows.level > 20
-        ? '<b>레벨 중간 (' + ows.level + '%)</b> — R1이 붙잡혀 있으면 계속 운전, 풀린 상태면 PB2로 수동 기동해야 해요.'
-        : '<b>레벨 저 (' + ows.level + '%)</b> — LS-L b접점이 열려 R1 자기유지가 풀리고 펌프가 멈춰요.';
+        ? '<b>레벨 중간</b> LL 20 · LH 80'
+        : '<b>레벨 저</b> LS-L 열림';
 
     var conds = [
       ['MCCB 투입', p], ['PB1 정지 아님', !ows.pb1], ['SS1 SEPARATOR ON', ows.ss1],
@@ -1787,12 +1826,6 @@
     });
     btn.addEventListener('contextmenu', function(e){ e.preventDefault(); });
   })();
-  $('ows-open-all').addEventListener('click', function(){
-    document.querySelectorAll('details.ows-sec').forEach(function(d){ d.open = true; });
-  });
-  $('ows-close-all').addEventListener('click', function(){
-    document.querySelectorAll('details.ows-sec').forEach(function(d){ d.open = false; });
-  });
 
   var owsLast = performance.now();
   setInterval(function(){
@@ -1806,15 +1839,64 @@
     if(t2 !== ows.t2Timed){ ows.t2Timed = t2; changed = true; }
     $('ows-t1-fill').style.width = Math.min(100, ows.t1Elapsed / OWS_T1_MS * 100) + '%';
     $('ows-t2-fill').style.width = Math.min(100, ows.t2Elapsed / OWS_T2_MS * 100) + '%';
-    $('ows-t1-txt').textContent = !L.t1Coil ? '대기 중 — 오일이 검출되면 카운트 시작'
-      : ows.t1Timed ? '한시동작 완료 — RL3 장시간 역세 알람 점등'
-      : '동작까지 ' + Math.max(0, (OWS_T1_MS - ows.t1Elapsed) / 1000).toFixed(1) + '초…';
-    $('ows-t2-txt').textContent = !L.t2Coil ? '대기 중 — 펌프가 돌면 카운트 시작'
-      : ows.t2Timed ? '한시동작 완료 — LONG RUN 알람 접점(X5–X6) 닫힘'
-      : '동작까지 ' + Math.max(0, (OWS_T2_MS - ows.t2Elapsed) / 1000).toFixed(1) + '초…';
+    $('ows-t1-txt').textContent = !L.t1Coil ? '역세 대기'
+      : ows.t1Timed ? 'RL3 알람'
+      : Math.max(0, (OWS_T1_MS - ows.t1Elapsed) / 1000).toFixed(1) + '초…';
+    $('ows-t2-txt').textContent = !L.t2Coil ? '장시간 대기'
+      : ows.t2Timed ? 'LONG RUN'
+      : Math.max(0, (OWS_T2_MS - ows.t2Elapsed) / 1000).toFixed(1) + '초…';
     if(changed) renderOws();
   }, 100);
+  /* one-sheet fit + tap zoom: scale the whole drawing into one screen */
+  var owsZoomed = false;
+  function fitOwsSheet(){
+    var vp = $('ows-viewport'), sheet = $('ows-sheet'), spacer = $('ows-spacer'), sec = $('lab-ows');
+    var W = 1020, H = 600;
+    var chrome = sec.offsetHeight - vp.offsetHeight;
+    var availH = Math.max(140, window.innerHeight - chrome - 44);
+    var fit = Math.min(vp.clientWidth / W, availH / H);
+    var scale = owsZoomed ? Math.min(1.6, Math.max(1.0, fit * 1.7)) : fit;
+    sheet.style.transform = 'scale(' + scale + ')';
+    spacer.style.width = (W * scale) + 'px';
+    spacer.style.height = (H * scale) + 'px';
+    vp.style.height = (owsZoomed ? Math.min(window.innerHeight * 0.78, H * scale) : H * scale) + 'px';
+    vp.classList.toggle('zoomed', owsZoomed);
+    var btn = $('ows-zoom-btn');
+    btn.textContent = owsZoomed ? '전체 보기' : '확대해서 보기';
+    btn.setAttribute('aria-pressed', owsZoomed ? 'true' : 'false');
+  }
+  function toggleOwsZoom(){
+    owsZoomed = !owsZoomed;
+    fitOwsSheet();
+    if(owsZoomed){ $('ows-viewport').scrollTop = 0; $('ows-viewport').scrollLeft = 0; }
+  }
+  $('ows-zoom-btn').addEventListener('click', toggleOwsZoom);
+  (function(){
+    var vp = $('ows-viewport'), down = null;
+    vp.addEventListener('pointerdown', function(e){
+      down = { x:e.clientX, y:e.clientY, t:Date.now(), sl:vp.scrollLeft, st:vp.scrollTop };
+    });
+    vp.addEventListener('pointermove', function(e){
+      if(!down || !owsZoomed || e.pointerType !== 'mouse') return;
+      vp.scrollLeft = down.sl - (e.clientX - down.x);
+      vp.scrollTop = down.st - (e.clientY - down.y);
+    });
+    vp.addEventListener('pointerup', function(e){
+      if(!down) return;
+      var moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
+      var quick = Date.now() - down.t < 500;
+      down = null;
+      if(moved < 8 && quick) toggleOwsZoom();
+    });
+    vp.addEventListener('keydown', function(e){
+      if(e.code === 'Enter' || e.code === 'Space'){ e.preventDefault(); toggleOwsZoom(); }
+    });
+  })();
+  window.addEventListener('resize', fitOwsSheet);
+  window.addEventListener('load', fitOwsSheet);
+  document.querySelector('#lab-ows details.more').addEventListener('toggle', fitOwsSheet);
   renderOws();
+  fitOwsSheet();
 
   /* ---------- quiz ---------- */
   var solved = {};
