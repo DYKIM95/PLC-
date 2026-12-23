@@ -52,7 +52,7 @@
   .lede b{color:var(--text)}
 
   /* module nav cards (reference-style) */
-  .modules{display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin:36px 0 18px}
+  .modules{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:36px 0 18px}
   .mod{
     display:block; text-decoration:none; color:inherit; text-align:left;
     background:linear-gradient(180deg,var(--panel2),var(--panel));
@@ -301,21 +301,111 @@
   .timer-txt{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-bottom:10px}
   .sum-sym svg{width:150px; height:auto; display:block; margin:4px 0 2px}
 
+  /* integrated O.W. separator panel */
+  .ows-controls{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)); gap:14px; margin-top:18px}
+  .ows-controls .panel{padding:16px}
+  .ows-controls .switch{padding:10px 12px}
+  .ows-seg-label{font-size:13px; font-weight:700; color:var(--muted); margin:14px 0 7px}
+  .ows-seg-label:first-of-type{margin-top:0}
+  .ows-seg-label b{color:var(--text); font-family:var(--mono)}
+  .seg button{font-family:var(--sans); font-size:13.5px}
+  .ows-tank{display:flex; align-items:flex-end; gap:12px; margin-top:12px}
+  .ows-tank-box{position:relative; width:74px; height:92px; flex:none; border:2px solid var(--line); border-top:none; border-radius:0 0 10px 10px; overflow:hidden; background:#0a1730}
+  .ows-tank-fill{position:absolute; left:0; right:0; bottom:0; background:linear-gradient(180deg,#b45309,#78350f); transition:height .4s}
+  .ows-tank-mark{position:absolute; left:0; right:0; border-top:1px dashed rgba(233,239,248,.55); font-size:9.5px; font-family:var(--mono); color:#e9eff8; padding-left:3px}
+  .ows-tank-txt{font-size:13px; color:var(--muted)}
+  .ows-tank-txt b{color:var(--text)}
+  .ows-status{display:flex; flex-wrap:wrap; gap:9px; margin-top:16px}
+  .ows-chip{display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:999px; padding:7px 13px; font-size:13.5px; font-weight:700; color:var(--muted); background:var(--panel3)}
+  .ows-chip .dot{width:10px;height:10px;border-radius:50%;background:#33465f;flex:none}
+  .ows-chip.on{color:var(--text); border-color:rgba(255,201,77,.55)}
+  .ows-chip.on .dot{background:var(--amber); box-shadow:0 0 9px rgba(255,201,77,.8)}
+  .ows-chip.alarm-on{color:#fecdd3; border-color:rgba(251,113,133,.6)}
+  .ows-chip.alarm-on .dot{background:var(--red); box-shadow:0 0 9px rgba(251,113,133,.8)}
+  .ows-timers{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px}
+  .ows-timer{background:var(--panel3); border:1px solid var(--line-soft); border-radius:14px; padding:12px 16px; font-size:13.5px; color:var(--muted)}
+  .ows-timer b{color:var(--text); font-family:var(--mono)}
+  .ows-timer .timer-track{margin:9px 0 5px}
+  .ows-tools{display:flex; flex-wrap:wrap; gap:9px; margin:20px 0 4px}
+  .ows-tools button{background:var(--panel2); border:1px solid var(--line); color:var(--text); border-radius:11px; padding:9px 16px; font-weight:700; font-size:14px}
+  .ows-rail-note{font-size:13.5px; color:var(--muted); margin:10px 2px 0}
+  .ows-rail-note b{color:var(--amber); font-family:var(--mono)}
+  details.ows-sec{margin-top:14px; border:1px solid var(--line-soft); border-radius:16px; background:var(--panel3); overflow:hidden}
+  details.ows-sec>summary{cursor:pointer; padding:15px 18px; font-weight:800; font-size:16.5px; min-height:44px; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  details.ows-sec>summary .dwg{font-family:var(--mono); font-size:12px; color:var(--cyan); border:1px solid rgba(76,201,240,.4); border-radius:999px; padding:3px 10px; letter-spacing:.06em}
+  details.ows-sec>summary .hint{font-size:13px; color:var(--faint); font-weight:600}
+  .ows-body{position:relative; padding:6px 14px 14px 34px; margin-right:20px}
+  .ows-body::before,.ows-body::after{content:""; position:absolute; top:0; bottom:8px; width:3px; border-radius:2px; background:var(--amber-deep)}
+  .ows-body::before{left:16px}
+  .ows-body::after{right:2px; background:#33465f}
+  .ows-body.energized::after{background:var(--amber-deep)}
+  .ows-rail-tag{position:absolute; top:-4px; font-family:var(--mono); font-size:12px; font-weight:800; color:var(--amber); transform:translateX(-50%)}
+  .ows-rail-tag.r{right:2px; transform:translateX(50%); color:var(--muted)}
+  .ows-rung{padding:12px 2px 10px; border-bottom:1px dashed var(--line-soft)}
+  .ows-rung:last-child{border-bottom:none}
+  .ows-meta{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:baseline; font-size:13px; color:var(--muted)}
+  .ows-meta .dwg{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--cyan)}
+  .ows-meta .wire-no{font-family:var(--mono); font-size:11px; color:var(--faint)}
+  .ows-meta .rname{font-weight:800; color:var(--text); font-size:14.5px}
+  .ows-meta .flow-tag{margin-left:auto; font-family:var(--mono); font-size:11.5px; font-weight:800; color:var(--faint)}
+  .ows-rung.on .flow-tag{color:var(--amber)}
+  .ows-circuit{display:flex; align-items:center; gap:2px; margin-top:4px; flex-wrap:wrap}
+  .ows-line{flex:1 1 14px; min-width:10px; height:3px; border-radius:2px; background:#33465f}
+  .ows-line.on{background:repeating-linear-gradient(90deg,var(--amber-deep) 0 8px,#7c4a03 8px 14px); background-size:14px 3px; animation:owsflow .55s linear infinite}
+  @keyframes owsflow{to{background-position-x:14px}}
+  .ows-contact{text-align:center; flex:none; width:66px}
+  .ows-contact svg{width:60px; height:auto; display:block; margin:0 auto}
+  .ows-contact .cl{font-family:var(--mono); font-weight:800; font-size:13.5px; line-height:1.25}
+  .ows-contact .cs{font-size:11px; color:var(--muted); line-height:1.3}
+  .ows-contact .cs .st-closed{color:var(--green); font-weight:800}
+  .ows-contact .cs .st-open{color:var(--red); font-weight:800}
+  .ows-par{display:flex; flex-direction:column; gap:2px; border-left:3px solid #33465f; border-right:3px solid #33465f; border-radius:6px; padding:2px 4px; flex:none}
+  .ows-par.on{border-color:var(--amber-deep)}
+  .ows-branch{display:flex; align-items:center; gap:2px}
+  .ows-branch .ows-line{flex:0 0 12px; min-width:12px}
+  .ows-coil{flex:none; text-align:center; width:76px}
+  .ows-coil .ring{width:52px; height:52px; margin:0 auto; border-radius:50%; border:3px solid #8fa6c4; background:#132741; display:grid; place-items:center; font-family:var(--mono); font-weight:800; font-size:15px; transition:all .15s}
+  .ows-coil.on .ring{border-color:var(--amber); background:rgba(255,201,77,.22); box-shadow:0 0 14px rgba(255,201,77,.55)}
+  .ows-coil .cs{font-size:11px; color:var(--muted); margin-top:3px; line-height:1.3}
+  .ows-coil.lamp-g.on .ring{border-color:var(--green); background:rgba(52,211,153,.3); box-shadow:0 0 14px rgba(52,211,153,.7)}
+  .ows-coil.lamp-y.on .ring{border-color:var(--amber); background:rgba(255,201,77,.4)}
+  .ows-coil.lamp-r.on .ring{border-color:var(--red); background:rgba(251,113,133,.35); box-shadow:0 0 14px rgba(251,113,133,.7)}
+  .ows-coil.lamp-w.on .ring{border-color:#e9eff8; background:rgba(233,239,248,.4); box-shadow:0 0 14px rgba(233,239,248,.6)}
+  .ows-coil.valve .ring{border-radius:12px; width:60px; height:44px}
+  .ows-coil.valve.on .ring{border-color:var(--cyan); background:rgba(76,201,240,.22); box-shadow:0 0 14px rgba(76,201,240,.55)}
+  .ows-desc{font-size:13px; color:var(--muted); margin-top:5px}
+  .ows-desc b{color:var(--text)}
+  .ows-main{display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:14px 4px 6px; font-size:13.5px}
+  .ows-main .box{border:1px solid var(--line); background:var(--panel2); border-radius:12px; padding:10px 13px; text-align:center; font-weight:700}
+  .ows-main .box small{display:block; color:var(--muted); font-weight:600; font-size:12px}
+  .ows-main .box.on{border-color:rgba(255,201,77,.6); box-shadow:0 0 12px rgba(255,201,77,.25)}
+  .ows-main .arr{color:var(--faint); font-weight:800}
+  .ows-main .arr.on{color:var(--amber)}
+  .ows-cond{display:flex; flex-wrap:wrap; gap:7px; margin-top:10px}
+  .ows-cond span{font-size:12.5px; font-weight:700; border-radius:999px; padding:5px 11px; border:1px solid var(--line); color:var(--muted)}
+  .ows-cond span.ok{color:#a7f3d0; border-color:rgba(52,211,153,.5)}
+  .ows-cond span.ng{color:#fecdd3; border-color:rgba(251,113,133,.55)}
+  @media (max-width:640px){
+    .ows-timers{grid-template-columns:1fr}
+    .ows-body{padding-left:26px; margin-right:14px}
+    .ows-body::before{left:10px}
+    .ows-contact{width:58px}
+    .ows-contact svg{width:52px}
+    .ows-coil{width:66px}
+  }
   @media (max-width:860px){
     .modules{grid-template-columns:1fr 1fr}
-    .modules .mod:last-child{grid-column:span 2}
     .lab-grid{grid-template-columns:1fr}
     section.lab{padding:20px 16px}
   }
   @media (max-width:520px){
     .modules{grid-template-columns:1fr}
-    .modules .mod:last-child{grid-column:span 1}
     .summary{grid-template-columns:1fr}
     .scan .count{margin-left:0; width:100%}
     header{padding-top:36px}
   }
   @media (prefers-reduced-motion:reduce){
-    .wire.on,.led.blink,.motor.running .rotor .blades{animation:none}
+    .wire.on,.led.blink,.motor.running .rotor .blades,.ows-line.on{animation:none}
     html{scroll-behavior:auto}
   }
 </style>
@@ -366,6 +456,13 @@
       <h3>직접 설계 <span>내 래더</span></h3>
       <p>접점 종류와 연결을 골라 나만의 회로 만들기</p>
       <span class="go">실습하기 →</span>
+    </a>
+    <a class="mod" href="#lab-ows">
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 3v18M20 3v18M4 7h5M15 7h5M4 12h5M15 12h5M4 17h5M15 17h5"/><circle cx="12" cy="7" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="17" r="2.4"/></svg></div>
+      <div class="no">05 · 실전 도면 통합</div>
+      <h3>O.W. Separator <span>통합 회로도</span></h3>
+      <p>선박 유수분리기 제어반 도면 3장(19-3·19-4·19-5)을 R4–T5 모선 하나로 합친 실전 회로</p>
+      <span class="go">운전해 보기 →</span>
     </a>
   </nav>
 
@@ -647,6 +744,117 @@
         <div class="explain" aria-live="polite"><span class="tag">도전 과제</span><span id="explain-build"></span></div>
       </div>
     </div>
+  </section>
+
+  <!-- ============ 05 integrated O.W. separator panel ============ -->
+  <section class="lab" id="lab-ows">
+    <div class="lab-head">
+      <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 3v18M20 3v18M4 7h5M15 7h5M4 12h5M15 12h5M4 17h5M15 17h5"/><circle cx="12" cy="7" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="17" r="2.4"/></svg></div>
+      <div>
+        <div class="kicker">05 · 실전 도면 3장 → 한 장 통합</div>
+        <h2>통합 회로도 — <span>O.W. Separator Control Panel</span></h2>
+        <p>선박 유수분리기(빌지 세퍼레이터) 제어반 도면 19-3·19-4·19-5는 원래 한 회로예요. 세 장 모두 왼쪽 모선 <b>R4</b>와 오른쪽 모선 <b>T5</b>를 공유하니까, 모선을 하나로 이어 전 렁(rung)을 세로로 연속 배치하면 한 장이 됩니다. 아래 조작 패널을 움직이면 접점·코일·램프·밸브가 도면 로직 그대로 동작해요. 각 렁에는 원래 도면 번호와 와이어 번호를 표기했으니 원본과 대조해 보세요.</p>
+      </div>
+    </div>
+
+    <div class="ows-controls">
+      <div class="panel">
+        <h4>전원 · 운전 조작</h4>
+        <button class="switch" id="ows-sw-mccb" aria-pressed="true"><span><span class="dev">MCCB</span><span class="desc">주전원 440V 투입</span></span><span class="track"><span class="knob"></span></span><span class="state">ON</span></button>
+        <button class="switch" id="ows-sw-ss1" aria-pressed="true"><span><span class="dev">SS1</span><span class="desc">SEPARATOR ON / OFF 선택</span></span><span class="track"><span class="knob"></span></span><span class="state">ON</span></button>
+        <button class="switch" id="ows-sw-pb1" aria-pressed="false"><span><span class="dev">PB1</span><span class="desc">정지 버튼 눌림 (b접점 열림)</span></span><span class="track"><span class="knob"></span></span><span class="state">OFF</span></button>
+        <button class="switch" id="ows-sw-ss2" aria-pressed="true"><span><span class="dev">SS2</span><span class="desc">빌지알람(오일농도계) 전원</span></span><span class="track"><span class="knob"></span></span><span class="state">ON</span></button>
+        <button class="switch" id="ows-sw-pbt" aria-pressed="false"><span><span class="dev">PBT</span><span class="desc">램프 테스트 (전 램프 점등)</span></span><span class="track"><span class="knob"></span></span><span class="state">OFF</span></button>
+      </div>
+      <div class="panel">
+        <h4>빌지 홀딩탱크 레벨 · 수동 기동</h4>
+        <div class="ows-seg-label"><b>LS-H / LS-L</b> · 탱크 레벨 <span id="ows-level-val" style="font-family:var(--mono);color:var(--amber);font-weight:800">88%</span></div>
+        <input type="range" id="ows-level" min="0" max="100" step="1" value="88" aria-label="빌지 홀딩탱크 레벨 슬라이더" style="width:100%;min-height:44px;accent-color:var(--amber-deep)" />
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--faint);font-family:var(--mono);margin-top:-6px"><span>저 LL 20%</span><span>고 LH 80%</span></div>
+        <div class="ows-tank">
+          <div class="ows-tank-box" aria-hidden="true">
+            <div class="ows-tank-fill" id="ows-tank-fill" style="height:88%"></div>
+            <div class="ows-tank-mark" style="bottom:80%">LS-H</div>
+            <div class="ows-tank-mark" style="bottom:20%">LS-L</div>
+          </div>
+          <div class="ows-tank-txt" id="ows-tank-txt"></div>
+        </div>
+        <div class="ows-seg-label" style="margin-top:16px"><b>PB2</b> · 수동 스타트 (Manual Start)</div>
+        <button class="act-btn hold" id="ows-pb2" aria-pressed="false">PB2 꾹 누르기 (떼면 복귀)</button>
+      </div>
+      <div class="panel">
+        <h4>센서 · 이상 신호</h4>
+        <div class="ows-seg-label"><b>O.L.D</b> · 오일레벨 검출기</div>
+        <div class="seg" id="ows-seg-old">
+          <button data-v="nooil" aria-pressed="true">미검출</button>
+          <button data-v="oil" aria-pressed="false">오일 검출</button>
+          <button data-v="abnormal" aria-pressed="false">이상</button>
+        </div>
+        <div class="ows-seg-label"><b>오일농도계</b> · 배출수 농도</div>
+        <div class="seg" id="ows-seg-ppm">
+          <button data-v="below" aria-pressed="true">15ppm 이하</button>
+          <button data-v="above" aria-pressed="false">15ppm 이상</button>
+        </div>
+        <div style="height:14px"></div>
+        <button class="switch" id="ows-sw-flow" aria-pressed="true"><span><span class="dev">FLOW</span><span class="desc">샘플링 유량 있음</span></span><span class="track"><span class="knob"></span></span><span class="state">ON</span></button>
+        <button class="switch" id="ows-sw-eocr" aria-pressed="false"><span><span class="dev">EOCR</span><span class="desc">펌프 과부하 트립</span></span><span class="track"><span class="knob"></span></span><span class="state">OFF</span></button>
+        <button class="switch" id="ows-sw-axh" aria-pressed="false"><span><span class="dev">AXH</span><span class="desc">히터 과부하 알람</span></span><span class="track"><span class="knob"></span></span><span class="state">OFF</span></button>
+      </div>
+    </div>
+
+    <div class="ows-status" id="ows-status" aria-live="polite"></div>
+
+    <div class="ows-timers">
+      <div class="ows-timer"><b>T1</b> 장시간 역세 타이머 · 실제 설정 10초 → 시뮬레이션 3초로 단축
+        <div class="timer-track"><div class="timer-fill" id="ows-t1-fill"></div></div>
+        <span id="ows-t1-txt">대기 중</span>
+      </div>
+      <div class="ows-timer"><b>T2</b> 장시간 운전 타이머 · 실제 설정 1시간(12HR 알람) → 시뮬레이션 6초로 단축
+        <div class="timer-track"><div class="timer-fill" id="ows-t2-fill"></div></div>
+        <span id="ows-t2-txt">대기 중</span>
+      </div>
+    </div>
+
+    <div class="explain" aria-live="polite"><span class="tag">운전 판정 — 왜 돌고, 왜 멈추나</span><span id="ows-explain"></span>
+      <div class="ows-cond" id="ows-cond"></div>
+    </div>
+
+    <div class="ows-tools">
+      <button id="ows-open-all" type="button">전체 펼치기</button>
+      <button id="ows-close-all" type="button">전체 접기</button>
+    </div>
+    <p class="ows-rail-note">왼쪽 세로선이 <b>R4</b> 모선, 오른쪽 세로선이 <b>T5</b> 모선이에요. 구역을 접어도 모선은 하나로 이어진 한 장의 회로입니다. 주황색으로 흐르는 렁이 지금 전류가 통하는 곳이에요.</p>
+
+    <details class="ows-sec" open>
+      <summary><span class="dwg">19-3 상단</span> 주회로 · 제어전원 <span class="hint">440V → 모터, 변압기로 R4–T5 생성</span></summary>
+      <div class="ows-body" id="ows-body-power"></div>
+    </details>
+    <details class="ows-sec" open>
+      <summary><span class="dwg">19-3</span> 펌프 기동 · 레벨 자기유지 <span class="hint">MC · T2 · R1 · AX1 · AX2</span></summary>
+      <div class="ows-body" id="ows-body-193"></div>
+    </details>
+    <details class="ows-sec" open>
+      <summary><span class="dwg">19-4</span> 표시램프 · O.L.D · 밸브 SV1/SV2 <span class="hint">램프 8종 · AX3/AX4/AX5 · T1</span></summary>
+      <div class="ows-body" id="ows-body-194"></div>
+    </details>
+    <details class="ows-sec" open>
+      <summary><span class="dwg">19-5</span> 오일농도계 · SV3 · 외부 출력 접점 <span class="hint">AX6/AX7/AX8 · 선외배출/재순환 · 알람 PCB</span></summary>
+      <div class="ows-body" id="ows-body-195"></div>
+    </details>
+
+    <details class="more">
+      <summary>자세히 보기 — 통합 순서와 운전 시퀀스 읽는 법</summary>
+      <div class="body">
+        <ul>
+          <li><b>통합 원리</b> — 19-3 하단의 R4·T5 화살표가 19-4 상단으로, 다시 19-5로 이어져요. 즉 세 장은 모선이 끊긴 게 아니라 종이가 나뉜 것뿐이라, R4–T5를 하나로 이으면 와이어 번호 1번부터 41번까지 순서대로 한 장에 놓입니다.</li>
+          <li><b>자동 기동</b> — 빌지 홀딩탱크 레벨이 고(LS-H)가 되면 R1이 여자되고 자기유지로 붙잡혀요. SS1이 SEPARATOR ON이고, O.L.D 이상(AX2)이 없고, 오일 미검출(AX3) 상태면 MC가 여자돼 펌프가 돕니다. 레벨이 저(LS-L)까지 내려가면 R1이 풀려 정지해요. 중간 레벨에서 다시 기동하려면 PB2를 눌러 수동으로 R1을 붙잡아야 해요.</li>
+          <li><b>O.L.D 동작</b> — 오일이 검출되면 AX5와 T1이 여자되고 SV2가 역세/배출 쪽으로 전환돼요. 검출이 10초를 넘기면 T1 한시접점이 닫혀 장시간 역세 알람(RL3)이 뜹니다. 미검출이면 AX3이 여자돼 펌프 운전과 SV1(오일배출 밸브) 조건이 성립해요.</li>
+          <li><b>선외배출 조건</b> — 오일농도 15ppm 이하(AX7 여자, AX6 소자)이고 샘플링 유량이 있을 때(AX8)만 SV3가 여자돼 선외배출 쪽으로 열려요. 15ppm 이상이면 AX6이 여자돼 RL4가 켜지고 SV3가 닫혀 재순환으로 돌아갑니다. 유량이 끊기면 AX8이 소자돼 RL5 무유량 램프와 공통알람이 떠요.</li>
+          <li><b>보호</b> — EOCR 과부하 트립 시 MC 렁 끝의 EOCR b접점이 열려 펌프가 즉시 멈추고 AX1·RL1 과부하 알람이 떠요. PB1 정지, SS1 OFF도 같은 렁을 끊어요. 장시간 운전하면 T2가 한시동작해 LONG RUN 알람 접점(X5–X6)이 닫힙니다.</li>
+          <li><b>외부 출력</b> — STATUS(G1–G2), 공통이상 X1–X2(알람 PCB: 과부하·O.L.D 이상·장시간 역세·히터 과부하·무유량), 고농도 X3–X4, 장시간 X5–X6, 펌프운전 X7–X8, 브리지 운전램프 L1–L2는 전부 무전압 접점 출력이라, 이 패널 밖(AMS·브리지)으로 상태만 내보내요.</li>
+        </ul>
+      </div>
+    </details>
   </section>
 
   <!-- ============ quiz ============ -->
@@ -1228,6 +1436,385 @@
     requestAnimationFrame(symLoop);
   }
   requestAnimationFrame(symLoop);
+
+  /* ---------- 05 integrated O.W. separator panel ---------- */
+  var ows = {
+    mccb:true, ss1:true, pb1:false, ss2:true, pbt:false,
+    level:88, pb2:false,
+    old:'nooil', ppm:'below', flow:true, eocrTrip:false, axh:false,
+    r1:false, t1Elapsed:0, t1Timed:false, t2Elapsed:0, t2Timed:false
+  };
+  var OWS_T1_MS = 3000, OWS_T2_MS = 6000;
+
+  function owsLogic(){
+    var p = ows.mccb;
+    var lsH = ows.level >= 80;
+    var lsLclosed = ows.level > 20;
+    ows.r1 = p && lsLclosed && (ows.pb2 || ows.r1 || lsH);
+    var L = {};
+    L.power = p; L.lsH = lsH; L.lsLclosed = lsLclosed;
+    L.wl = p; L.eocrCoil = p;
+    L.ax4 = p;
+    L.ax5 = p && ows.old === 'oil';
+    L.t1Coil = L.ax5;
+    L.ax3 = p && ows.old === 'nooil';
+    L.ax2 = p && ows.old === 'abnormal' && L.ax4;
+    L.ax1 = p && ows.eocrTrip;
+    L.r1 = ows.r1;
+    L.mc = p && !ows.pb1 && ows.ss1 && L.r1 && !L.ax2 && L.ax3 && !ows.eocrTrip;
+    L.t2Coil = L.mc;
+    L.ax7 = p && ows.ss2 && ows.ppm === 'below';
+    L.ax6 = p && ows.ss2 && ows.ppm === 'above';
+    L.ax8 = p && ows.ss2 && ows.flow;
+    L.sv1 = p && !L.ax5 && L.ax3;
+    L.sv2 = p && (L.ax5 || ows.t1Timed);
+    L.sv3 = p && L.ax7 && !L.ax6 && L.ax8;
+    L.t1 = ows.t1Timed; L.t2 = ows.t2Timed;
+    var lampTest = p && ows.pbt;
+    L.lamps = {
+      GL1: lampTest || L.mc, YL: lampTest || L.ax5, GL2: lampTest || L.ax4,
+      RL1: lampTest || L.ax1, RL2: lampTest || L.ax2, RL3: lampTest || L.t1,
+      RL4: lampTest || L.ax6, RL5: lampTest || (p && ows.ss2 && !ows.flow)
+    };
+    L.alarms = [];
+    if(L.ax1) L.alarms.push('과부하');
+    if(L.ax2) L.alarms.push('O.L.D 이상');
+    if(L.t1) L.alarms.push('장시간 역세');
+    if(p && ows.axh) L.alarms.push('히터 과부하');
+    if(p && ows.ss2 && !ows.flow) L.alarms.push('샘플링 무유량');
+    L.commonAlarm = L.alarms.length > 0;
+    L.statusOut = p && (L.mc || L.ax4);
+    return L;
+  }
+
+  function owsContact(c){
+    var sym = '<svg viewBox="0 0 64 40" aria-hidden="true">'
+      + contactSymbol(32, 20, c.type, c.kind || 'relay', c.closed ? 1 : 0) + '</svg>';
+    return '<span class="ows-contact">' + sym
+      + '<span class="cl">' + c.label + '</span><br/>'
+      + '<span class="cs">' + c.sub + ' · <span class="' + (c.closed ? 'st-closed' : 'st-open') + '">'
+      + (c.closed ? '닫힘' : '열림') + '</span></span></span>';
+  }
+  function owsLine(on){ return '<span class="ows-line' + (on ? ' on' : '') + '"></span>'; }
+  function owsCoil(label, sub, on, cls){
+    return '<span class="ows-coil ' + (cls || '') + (on ? ' on' : '') + '">'
+      + '<span class="ring">' + label + '</span>'
+      + '<span class="cs">' + sub + '<br/>' + (on ? '<b>여자</b>' : '소자') + '</span></span>';
+  }
+  // rung: {dwg, wire, name, desc, on, parts:[contact|{par:[contact..]}|{coil:[...]}]}
+  function owsRung(r){
+    var flow = ows.mccb, html = '';
+    html += owsLine(flow);
+    r.parts.forEach(function(part, i){
+      if(part.par){
+        var anyOn = part.par.some(function(c){ return c.closed; });
+        html += '<span class="ows-par' + (flow && anyOn ? ' on' : '') + '">'
+          + part.par.map(function(c){
+              return '<span class="ows-branch">' + owsLine(flow) + owsContact(c)
+                + owsLine(flow && c.closed) + '</span>';
+            }).join('')
+          + '</span>';
+        flow = flow && anyOn;
+      } else if(part.coils){
+        html += part.coils.map(function(c){ return owsCoil(c[0], c[1], c[2], c[3]); }).join(owsLine(flow));
+      } else {
+        html += owsContact(part);
+        flow = flow && part.closed;
+      }
+      if(i < r.parts.length - 1) html += owsLine(flow);
+    });
+    html += owsLine(r.on);
+    return '<div class="ows-rung' + (r.on ? ' on' : '') + '">'
+      + '<div class="ows-meta"><span class="dwg">' + r.dwg + '</span>'
+      + (r.wire ? '<span class="wire-no">와이어 ' + r.wire + '</span>' : '')
+      + '<span class="rname">' + r.name + '</span>'
+      + '<span class="flow-tag">' + (r.on ? '● 도통' : '○ 차단') + '</span></div>'
+      + '<div class="ows-circuit">' + html + '</div>'
+      + (r.desc ? '<div class="ows-desc">' + r.desc + '</div>' : '')
+      + '</div>';
+  }
+  function C(label, sub, type, closed, kind){
+    return { label:label, sub:sub, type:type, closed:!!closed, kind:kind || 'relay' };
+  }
+
+  function renderOws(){
+    var L = owsLogic(), p = L.power;
+
+    /* --- main circuit / power (19-3 top) --- */
+    var mainOn = L.mc;
+    $('ows-body-power').classList.toggle('energized', p);
+    $('ows-body-power').innerHTML =
+      '<span class="ows-rail-tag">R4</span><span class="ows-rail-tag r">T5</span>'
+      + '<div class="ows-main">'
+      + '<span class="box' + (p ? ' on' : '') + '">R · S · T<small>440V 3상 · MCCB ' + (p ? '투입' : '차단') + '</small></span>'
+      + '<span class="arr' + (p ? ' on' : '') + '">→</span>'
+      + '<span class="box' + (mainOn ? ' on' : '') + '">MC 주접점<small>전자접촉기 ' + (mainOn ? '닫힘' : '열림') + '</small></span>'
+      + '<span class="arr' + (mainOn ? ' on' : '') + '">→</span>'
+      + '<span class="box' + (ows.eocrTrip ? '' : (mainOn ? ' on' : '')) + '">EOCR<small>' + (ows.eocrTrip ? '과부하 트립!' : '정상') + '</small></span>'
+      + '<span class="arr' + (mainOn ? ' on' : '') + '">→</span>'
+      + '<span class="box' + (mainOn ? ' on' : '') + '">펌프 모터 M<small>0.4kW · 정격 0.9A · ' + (mainOn ? '운전 중' : '정지') + '</small></span>'
+      + '</div>'
+      + '<div class="ows-desc">주회로에서 <b>R1/S1/T1</b>이 히터 컨트롤 패널로 분기되고, <b>F1·F2(2A)</b>를 거쳐 <b>변압기 TR(440/220V, 200VA)</b>가 제어전원을 만들어요. 2차측 <b>F3·F4(4A)</b>를 지나 왼쪽 모선 <b>R4</b>, 오른쪽 모선 <b>T4/T5</b>가 됩니다. 아래 모든 렁이 이 모선 사이에 걸려 있어요.</div>'
+      + owsRung({ dwg:'19-3', wire:'R4–T4', name:'WL · SOURCE LAMP', on:L.wl,
+          desc:'제어전원이 살아 있으면 상시 점등하는 전원 표시등이에요.',
+          parts:[{ coils:[['WL','소스램프',L.wl,'lamp-w']] }] })
+      + owsRung({ dwg:'19-3', wire:'R4–T5', name:'EOCR 코일', on:L.eocrCoil,
+          desc:'전자식 과전류 계전기 코일은 상시 여자 상태예요. 과부하가 걸리면 트립 접점이 동작해 AX1을 여자하고 MC 렁을 끊어요.',
+          parts:[{ coils:[['EOCR','과전류 계전기',L.eocrCoil,'']] }] });
+
+    /* --- 19-3 pump start / level --- */
+    $('ows-body-193').classList.toggle('energized', p);
+    var mcContacts = [
+      C('PB1','정지 b접점','B', p && !ows.pb1, 'push'),
+      C('SS1','SEPARATOR ' + (ows.ss1 ? 'ON' : 'OFF'),'A', p && ows.ss1, 'normal'),
+      C('R1','레벨 a접점','A', L.r1),
+      C('AX2','O.L.D 이상 b접점','B', p && !L.ax2),
+      C('AX3','오일 미검출 a접점','A', L.ax3)
+    ];
+    $('ows-body-193').innerHTML =
+      '<span class="ows-rail-tag">R4</span><span class="ows-rail-tag r">T5</span>'
+      + owsRung({ dwg:'19-3', wire:'1', name:'AX1 · OVERLOAD 알람 릴레이', on:L.ax1,
+          desc:'EOCR이 트립하면 이 접점이 닫혀 AX1이 여자되고, 19-4의 RL1 과부하 램프와 공통알람으로 이어져요.',
+          parts:[ C('EOCR','트립 접점','A', L.ax1), { coils:[['AX1','과부하 알람',L.ax1,'']] } ] })
+      + owsRung({ dwg:'19-3', wire:'2–7', name:'MC · 펌프 기동 코일', on:L.mc,
+          desc:'<b>PB1(b) · SS1 · R1(a) · AX2(b) · AX3(a) · EOCR(b)</b>가 전부 직렬이에요. 하나라도 열리면 펌프가 멈추는 인터록 구조예요. MC가 여자되면 위 주회로의 MC 주접점이 닫혀 모터가 돌고, POWER ON/OFF RUN 신호가 B.C.C로 나가요.',
+          parts: mcContacts.concat([
+            C('EOCR','트립 b접점','B', p && !ows.eocrTrip),
+            { coils:[['MC','전자접촉기 코일',L.mc,'']] } ]) })
+      + owsRung({ dwg:'19-3', wire:'6', name:'T2 · LONG-RUN ALARM 타이머', on:L.t2Coil,
+          desc:'MC와 같은 조건(와이어 6 분기)으로 여자돼요. 설정 <b>1시간</b>을 넘겨 계속 운전하면 한시접점이 동작해 12HR 장시간 운전 알람(X5–X6)이 나가요. 시뮬레이션에서는 6초로 단축했어요.',
+          parts: mcContacts.concat([{ coils:[['T2','장시간 타이머',L.t2Coil,'']] }]) })
+      + owsRung({ dwg:'19-3', wire:'8–9', name:'R1 · 빌지 홀딩탱크 레벨 릴레이', on:L.r1,
+          desc:'레벨 <b>고(LS-H)</b>에서 기동해 <b>R1 자기유지</b>로 붙잡히고, 레벨 <b>저(LS-L)</b>에서 풀려요. PB2를 누르면 중간 레벨에서도 수동 기동할 수 있어요. 03번 자기유지 실습이 실전 도면에 그대로 들어 있는 렁이에요.',
+          parts:[
+            { par:[
+              C('PB2','수동스타트 a접점','A', p && ows.pb2, 'push'),
+              C('R1','자기유지 a접점','A', L.r1),
+              C('LS-H','LH-ON a접점','A', p && L.lsH, 'normal')
+            ]},
+            C('LS-L','LL-OFF b접점','B', p && L.lsLclosed, 'normal'),
+            { coils:[['R1','레벨 릴레이',L.r1,'']] } ] })
+      + owsRung({ dwg:'19-3', wire:'20', name:'AX2 · OIL LEVEL DETECTOR ABNORMAL', on:L.ax2,
+          desc:'O.L.D 이상 접점(AL1–AL2)이 닫히고 AX4(O.L.D 전원)가 살아 있으면 AX2가 여자돼요. AX2의 b접점이 MC 렁을 끊어 펌프를 멈추고 RL2 램프를 켜요.',
+          parts:[ C('O.L.D-AL','이상 접점','A', p && ows.old === 'abnormal', 'normal'),
+                  C('AX4','O.L.D 전원 a접점','A', L.ax4),
+                  { coils:[['AX2','O.L.D 이상',L.ax2,'']] } ] });
+
+    /* --- 19-4 lamps / O.L.D / valves --- */
+    $('ows-body-194').classList.toggle('energized', p);
+    var lampRungs = [
+      ['21','GL1','PUMP RUN LAMP','MC a접점', L.mc, 'lamp-g'],
+      ['22','YL','OIL DISCHARGE LAMP','AX5 a접점', L.ax5, 'lamp-y'],
+      ['23','GL2','O.L.D RUN LAMP','AX4 a접점', L.ax4, 'lamp-g'],
+      ['24','RL1','OVERLOAD LAMP','AX1 a접점', L.ax1, 'lamp-r'],
+      ['25','RL2','O.L.D ABNORMAL LAMP','AX2 a접점', L.ax2, 'lamp-r'],
+      ['26','RL3','LONGTIME BACKWASHING LAMP','T1 한시 a접점', L.t1, 'lamp-r'],
+      ['27','RL4','HIGH PPM LAMP','AX6 a접점', L.ax6, 'lamp-r'],
+      ['28','RL5','SAMPLING NON FLOW LAMP','AX8 b접점', p && ows.ss2 && !ows.flow, 'lamp-r']
+    ];
+    var lampHtml = lampRungs.map(function(l){
+      var contactLabel = l[3].split(' ')[0];
+      var contactType = l[3].indexOf('b접점') >= 0 ? 'B' : 'A';
+      var kind = contactLabel === 'T1' ? 'timer' : 'relay';
+      return owsRung({ dwg:'19-4', wire:l[0], name:l[1] + ' · ' + l[2], on:L.lamps[l[1]],
+        desc: (p && ows.pbt) ? '<b>PBT 램프테스트</b>로 점등 중이에요. 평소에는 ' + l[3] + '이 닫힐 때 켜져요.' : '',
+        parts:[ C(contactLabel, l[3], contactType, l[4], kind),
+                { coils:[[l[1], '표시램프', L.lamps[l[1]], l[5]]] } ] });
+    }).join('');
+    $('ows-body-194').innerHTML =
+      '<span class="ows-rail-tag">R4</span><span class="ows-rail-tag r">T5</span>'
+      + '<div class="ows-desc" style="padding:8px 2px 2px">램프 8종은 전부 같은 패턴이에요. 각 릴레이의 a접점(RL5만 무유량 검출용 b접점)이 램프를 켜고, <b>PBT 램프테스트</b> 버튼을 누르면 접점 상태와 관계없이 전 램프가 점등해 램프 고장을 확인할 수 있어요.</div>'
+      + lampHtml
+      + owsRung({ dwg:'19-4', wire:'30', name:'AX5 · T1 · 오일 검출 시 여자', on:L.ax5,
+          desc:'O.L.D 전환접점이 오일 검출 쪽으로 넘어가면 AX5와 타이머 T1이 함께 여자돼요. 검출이 <b>10초</b>를 넘기면 T1 한시접점이 닫혀 장시간 역세 알람(RL3)이 떠요. 시뮬레이션에서는 3초로 단축했어요.',
+          parts:[ C('O.L.D','검출 접점 (NO)','A', L.ax5, 'normal'),
+                  { coils:[['AX5','오일 검출',L.ax5,''],['T1','10초 타이머',L.t1Coil,'']] } ] })
+      + owsRung({ dwg:'19-4', wire:'31', name:'AX3 · 오일 미검출 시 여자', on:L.ax3,
+          desc:'미검출이면 AX3이 여자돼요. AX3 a접점이 MC 렁(19-3)과 SV1 렁에 들어가 있어, 오일이 없을 때만 펌프 운전과 배출 밸브 조건이 성립해요.',
+          parts:[ C('O.L.D','미검출 접점 (NC)','B', L.ax3, 'normal'),
+                  { coils:[['AX3','오일 미검출',L.ax3,'']] } ] })
+      + owsRung({ dwg:'19-4', wire:'R4–T5', name:'AX4 · O.L.D POWER ON', on:L.ax4,
+          desc:'O.L.D 전원이 살아 있음을 나타내는 릴레이예요. GL2 운전램프, AX2 이상 판정, STATUS 외부출력이 이 접점을 써요.',
+          parts:[{ coils:[['AX4','O.L.D 전원',L.ax4,'']] }] })
+      + owsRung({ dwg:'19-4', wire:'32–33', name:'SV1 · 2-WAY 밸브 (오일배출)', on:L.sv1,
+          desc:'<b>AX5 b접점 AND AX3 a접점</b> — 오일이 검출되지 않은 상태에서만 열려요. 오일이 검출돼 AX5가 여자되면 SV1은 닫히고 SV2 쪽으로 전환돼요.',
+          parts:[ C('AX5','b접점','B', p && !L.ax5), C('AX3','a접점','A', L.ax3),
+                  { coils:[['SV1','2-way 밸브',L.sv1,'valve']] } ] })
+      + owsRung({ dwg:'19-4', wire:'34', name:'SV2 · 3-WAY 밸브 (역세/배출)', on:L.sv2,
+          desc:'<b>AX5 a접점 OR T1 한시 a접점</b> 병렬이에요. 오일 검출 즉시, 또는 장시간 역세 타이머가 동작하면 역세/배출 쪽으로 전환돼요.',
+          parts:[ { par:[ C('AX5','a접점','A', L.ax5), C('T1','한시 a접점','A', L.t1, 'timer') ] },
+                  { coils:[['SV2','3-way 밸브',L.sv2,'valve']] } ] });
+
+    /* --- 19-5 ppm meter / SV3 / external outputs --- */
+    $('ows-body-195').classList.toggle('energized', p);
+    $('ows-body-195').innerHTML =
+      '<span class="ows-rail-tag">R4</span><span class="ows-rail-tag r">T5</span>'
+      + owsRung({ dwg:'19-5', wire:'35·37', name:'AX7 · 15ppm 이하 시 여자', on:L.ax7,
+          desc:'SS2를 켜면 빌지알람(오일농도계)에 전원이 들어가요. 배출수 농도가 <b>15ppm 이하</b>면 전환접점이 이쪽으로 붙어 AX7이 여자돼요.',
+          parts:[ C('SS2','농도계 전원','A', p && ows.ss2, 'normal'),
+                  C('농도계','15ppm 이하 접점','A', L.ax7, 'normal'),
+                  { coils:[['AX7','농도 정상',L.ax7,'']] } ] })
+      + owsRung({ dwg:'19-5', wire:'35·36', name:'AX6 · 15ppm 이상 시 여자', on:L.ax6,
+          desc:'<b>15ppm 이상</b>이면 AX6이 여자돼 RL4 고농도 램프가 켜지고, AX6 b접점이 SV3 렁을 끊어 선외배출이 막혀요.',
+          parts:[ C('SS2','농도계 전원','A', p && ows.ss2, 'normal'),
+                  C('농도계','15ppm 이상 접점','A', L.ax6, 'normal'),
+                  { coils:[['AX6','고농도',L.ax6,'']] } ] })
+      + owsRung({ dwg:'19-5', wire:'38–40', name:'SV3 · 3-WAY 밸브 (선외배출/재순환)', on:L.sv3,
+          desc:'<b>AX7 a AND AX6 b AND AX8 a</b> — 농도가 15ppm 이하이고 샘플링 유량이 있을 때만 여자돼 선외배출 쪽으로 열려요. 조건이 깨지면 닫혀 재순환으로 돌아갑니다.',
+          parts:[ C('AX7','a접점','A', L.ax7), C('AX6','b접점','B', p && !L.ax6), C('AX8','유량 a접점','A', L.ax8),
+                  { coils:[['SV3','3-way 밸브',L.sv3,'valve']] } ] })
+      + owsRung({ dwg:'19-5', wire:'35·41', name:'AX8 · FLOW SIGNAL', on:L.ax8,
+          desc:'오일농도계(O.C.M)에서 오는 유량 신호예요. 유량이 있으면 AX8이 여자돼 SV3 조건을 만들고, 끊기면 RL5 무유량 램프와 공통알람이 떠요.',
+          parts:[ C('SS2','농도계 전원','A', p && ows.ss2, 'normal'),
+                  C('FLOW','유량 신호 접점','A', p && ows.flow, 'normal'),
+                  { coils:[['AX8','유량 있음',L.ax8,'']] } ] })
+      + '<div class="ows-desc" style="padding:12px 2px 2px"><b>외부 출력 접점</b> — 아래는 모선에 걸린 코일이 아니라, 패널 밖(AMS·브리지)으로 상태만 내보내는 무전압 접점이에요. 닫힘으로 표시되면 외부 회로가 도통하는 상태예요.</div>'
+      + owsRung({ dwg:'19-5', wire:'G1–G2', name:'STATUS 출력 (Maker Cable)', on:L.statusOut,
+          desc:'MC 접점과 AX4 접점 병렬 — 펌프가 돌거나 O.L.D 전원이 살아 있으면 상태 신호가 나가요.',
+          parts:[ { par:[ C('MC','a접점','A', L.mc), C('AX4','a접점','A', L.ax4) ] },
+                  { coils:[['G1·G2','STATUS 접점',L.statusOut,'']] } ] })
+      + owsRung({ dwg:'19-5', wire:'X1–X2', name:'COMMON ABNORMAL ALARM (알람 PCB)', on:L.commonAlarm,
+          desc:'알람 PCB 입력 5종 — <b>AX1 과부하 · AX2 O.L.D 이상 · T1 장시간 역세 · AXH 히터 과부하 · AX8 무유량</b> 중 하나라도 발생하면 공통이상 접점이 닫혀요.',
+          parts:[ { par:[
+                    C('AX1','과부하 a접점','A', L.ax1),
+                    C('AX2','O.L.D 이상 a접점','A', L.ax2),
+                    C('T1','장시간 역세 a접점','A', L.t1, 'timer'),
+                    C('AXH','히터 과부하 a접점','A', p && ows.axh),
+                    C('AX8','무유량 b접점','B', p && ows.ss2 && !ows.flow)
+                  ] },
+                  { coils:[['X1·X2','공통이상 접점',L.commonAlarm,'']] } ] })
+      + owsRung({ dwg:'19-5', wire:'X3–X4', name:'OIL CONTENT HIGH ALARM 출력', on:L.ax6,
+          parts:[ C('AX6','a접점','A', L.ax6), { coils:[['X3·X4','고농도 접점',L.ax6,'']] } ] })
+      + owsRung({ dwg:'19-5', wire:'X5–X6', name:'LONG RUN ALARM 출력', on:L.t2,
+          desc:'T2 한시접점 — 펌프가 설정시간(1시간) 이상 계속 돌면 닫혀요.',
+          parts:[ C('T2','한시접점','A', L.t2, 'timer'), { coils:[['X5·X6','장시간 접점',L.t2,'']] } ] })
+      + owsRung({ dwg:'19-5', wire:'X7–X8', name:'PUMP RUN SIGNAL 출력', on:L.mc,
+          parts:[ C('MC','a접점','A', L.mc), { coils:[['X7·X8','펌프운전 접점',L.mc,'']] } ] })
+      + owsRung({ dwg:'19-5', wire:'L1–L2', name:'BRIDGE CONTROL RUN LAMP 출력', on:L.mc,
+          desc:'브리지 조작반의 운전램프를 켜는 MC 접점이에요.',
+          parts:[ C('MC','a접점','A', L.mc), { coils:[['L1·L2','브리지 램프 접점',L.mc,'']] } ] });
+
+    /* --- status chips, tank, explain --- */
+    function chip(label, on, alarm){
+      return '<span class="ows-chip' + (on ? (alarm ? ' alarm-on' : ' on') : '') + '"><span class="dot"></span>'
+        + label + ' ' + (on ? 'ON' : 'OFF') + '</span>';
+    }
+    $('ows-status').innerHTML =
+      chip('펌프 MC', L.mc) + chip('레벨 R1', L.r1)
+      + chip('SV1 오일배출', L.sv1) + chip('SV2 역세', L.sv2)
+      + chip('SV3 선외배출', L.sv3)
+      + '<span class="ows-chip' + (L.commonAlarm ? ' alarm-on' : '') + '"><span class="dot"></span>공통알람 '
+      + (L.commonAlarm ? L.alarms.join(' · ') : '없음') + '</span>';
+
+    $('ows-tank-fill').style.height = ows.level + '%';
+    $('ows-level-val').textContent = ows.level + '%';
+    $('ows-tank-txt').innerHTML = ows.level >= 80
+      ? '<b>레벨 고 (' + ows.level + '%)</b> — LS-H가 닫혀 R1이 기동해요.'
+      : ows.level > 20
+        ? '<b>레벨 중간 (' + ows.level + '%)</b> — R1이 붙잡혀 있으면 계속 운전, 풀린 상태면 PB2로 수동 기동해야 해요.'
+        : '<b>레벨 저 (' + ows.level + '%)</b> — LS-L b접점이 열려 R1 자기유지가 풀리고 펌프가 멈춰요.';
+
+    var conds = [
+      ['MCCB 투입', p], ['PB1 정지 아님', !ows.pb1], ['SS1 SEPARATOR ON', ows.ss1],
+      ['R1 레벨 유지', L.r1], ['O.L.D 이상 아님', !L.ax2],
+      ['오일 미검출 (AX3)', L.ax3], ['EOCR 정상', !ows.eocrTrip]
+    ];
+    $('ows-cond').innerHTML = conds.map(function(c){
+      return '<span class="' + (c[1] ? 'ok' : 'ng') + '">' + (c[1] ? '✓ ' : '✗ ') + c[0] + '</span>';
+    }).join('');
+    var blockers = conds.filter(function(c){ return !c[1]; }).map(function(c){ return c[0]; });
+    var discharge = L.sv3
+      ? 'SV3가 여자돼 <b>선외배출</b> 쪽으로 열려 있어요.'
+      : 'SV3가 닫혀 <b>재순환</b> 상태예요' + (!ows.ss2 ? ' (SS2가 꺼져 농도계 전원이 없어요)' :
+          ows.ppm === 'above' ? ' (15ppm 이상이라 AX6이 막고 있어요)' :
+          !ows.flow ? ' (샘플링 유량이 없어 AX8이 소자됐어요)' : '') + '.';
+    $('ows-explain').innerHTML = L.mc
+      ? 'MC 렁의 직렬 조건이 전부 성립해 <b>펌프가 운전 중</b>이에요. ' + discharge
+      : '펌프가 멈춰 있어요. 막고 있는 조건: <b>' + blockers.join(', ') + '</b>. ' + discharge;
+  }
+
+  function owsBindSwitch(id, key){
+    var btn = $(id);
+    btn.addEventListener('click', function(){
+      ows[key] = !ows[key];
+      setSwitch(btn, ows[key]);
+      renderOws();
+    });
+  }
+  owsBindSwitch('ows-sw-mccb', 'mccb');
+  owsBindSwitch('ows-sw-ss1', 'ss1');
+  owsBindSwitch('ows-sw-pb1', 'pb1');
+  owsBindSwitch('ows-sw-ss2', 'ss2');
+  owsBindSwitch('ows-sw-pbt', 'pbt');
+  owsBindSwitch('ows-sw-flow', 'flow');
+  owsBindSwitch('ows-sw-eocr', 'eocrTrip');
+  owsBindSwitch('ows-sw-axh', 'axh');
+  function owsBindSeg(id, key){
+    var seg = $(id);
+    seg.querySelectorAll('button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        ows[key] = btn.getAttribute('data-v');
+        seg.querySelectorAll('button').forEach(function(b){
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        renderOws();
+      });
+    });
+  }
+  $('ows-level').addEventListener('input', function(){
+    ows.level = Number(this.value);
+    renderOws();
+  });
+  owsBindSeg('ows-seg-old', 'old');
+  owsBindSeg('ows-seg-ppm', 'ppm');
+  (function(){
+    var btn = $('ows-pb2');
+    function setPb2(down){
+      if(ows.pb2 === down) return;
+      ows.pb2 = down;
+      btn.setAttribute('aria-pressed', down ? 'true' : 'false');
+      renderOws();
+    }
+    btn.addEventListener('pointerdown', function(e){ e.preventDefault(); setPb2(true); });
+    btn.addEventListener('pointerup', function(){ setPb2(false); });
+    btn.addEventListener('pointercancel', function(){ setPb2(false); });
+    btn.addEventListener('pointerleave', function(){ setPb2(false); });
+    btn.addEventListener('keydown', function(e){
+      if((e.code === 'Space' || e.code === 'Enter') && !e.repeat){ e.preventDefault(); setPb2(true); }
+    });
+    btn.addEventListener('keyup', function(e){
+      if(e.code === 'Space' || e.code === 'Enter'){ e.preventDefault(); setPb2(false); }
+    });
+    btn.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  })();
+  $('ows-open-all').addEventListener('click', function(){
+    document.querySelectorAll('details.ows-sec').forEach(function(d){ d.open = true; });
+  });
+  $('ows-close-all').addEventListener('click', function(){
+    document.querySelectorAll('details.ows-sec').forEach(function(d){ d.open = false; });
+  });
+
+  var owsLast = performance.now();
+  setInterval(function(){
+    var now = performance.now(), dt = now - owsLast; owsLast = now;
+    var L = owsLogic(), changed = false;
+    if(L.t1Coil) ows.t1Elapsed += dt; else ows.t1Elapsed = 0;
+    if(L.t2Coil) ows.t2Elapsed += dt; else ows.t2Elapsed = 0;
+    var t1 = L.t1Coil && ows.t1Elapsed >= OWS_T1_MS;
+    var t2 = L.t2Coil && ows.t2Elapsed >= OWS_T2_MS;
+    if(t1 !== ows.t1Timed){ ows.t1Timed = t1; changed = true; }
+    if(t2 !== ows.t2Timed){ ows.t2Timed = t2; changed = true; }
+    $('ows-t1-fill').style.width = Math.min(100, ows.t1Elapsed / OWS_T1_MS * 100) + '%';
+    $('ows-t2-fill').style.width = Math.min(100, ows.t2Elapsed / OWS_T2_MS * 100) + '%';
+    $('ows-t1-txt').textContent = !L.t1Coil ? '대기 중 — 오일이 검출되면 카운트 시작'
+      : ows.t1Timed ? '한시동작 완료 — RL3 장시간 역세 알람 점등'
+      : '동작까지 ' + Math.max(0, (OWS_T1_MS - ows.t1Elapsed) / 1000).toFixed(1) + '초…';
+    $('ows-t2-txt').textContent = !L.t2Coil ? '대기 중 — 펌프가 돌면 카운트 시작'
+      : ows.t2Timed ? '한시동작 완료 — LONG RUN 알람 접점(X5–X6) 닫힘'
+      : '동작까지 ' + Math.max(0, (OWS_T2_MS - ows.t2Elapsed) / 1000).toFixed(1) + '초…';
+    if(changed) renderOws();
+  }, 100);
+  renderOws();
 
   /* ---------- quiz ---------- */
   var solved = {};
